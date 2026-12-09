@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kharo Studio · Carlos Moreno · Diseñador UX</title>
+<meta name="description" content="Caso Kharo Studio: diagramas de guitarra que comunican.">
+<!-- GENERADO por fuente/armar.py desde fuente/ y los tokens de Kharo. No editar aquí: edita fuente/ y vuelve a armar. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* kharo.css · GENERADO por .claude/skills/kharo-sistema/scripts/construir.js
+   desde tokens/kharo.tokens.json (2026-11-29). No editar a mano: edita el JSON y reconstruye. */
+:root {
+  --papel: #F3F1EC;  /* Fondo en pantalla. En impreso NO existe: papel blanco y diagramas en blanco. */
+  --papel-2: #E7E4DC;  /* Fondo alterno: cajas de objetivo, módulos en grabación. */
+  --tinta: #101114;  /* Texto, líneas, trastes, filetes. Tinta oscura sobre cualquier color plano. */
+  --gris: #5C6069;  /* Texto secundario, notas, rótulos de ficha. */
+  --blanco: #FFFFFF;  /* Casillas para escribir; texto sobre puntos de grado oscuros. */
+  --cobalto: #2B53A0;
+  --azul-kharo: #2B53A0;
+  --lima: #ACEC00;
+  --aviso: #E5484D;  /* Error / no cabe. Comparte valor con plano.rojo (ver inventario). */
+  --plano-azul: #4C7DFF;
+  --plano-naranja: #F0882E;
+  --plano-cian: #1FB5C9;
+  --plano-rosa: #E2508A;
+  --plano-amarillo: #E8B820;
+  --plano-morado: #8B6CEF;
+  --plano-rojo: #E5484D;
+  --plano-lavanda: #A391FF;
+  --plano-coral: #FF7A6B;
+  --plano-verde: #2DBE8C;
+  --plano-celeste: #9AD0F5;
+  --plano-rosa-palido: #F7C8D8;
+  --plano-hierba: #4FD36A;  /* Pista 02 · Drops (23-nov-2026). Contraste con tinta 9,76:1. */
+  --plano-fucsia: #E060D9;  /* Pista 12 · Chord melody (23-nov-2026). Contraste con tinta 6,15:1. */
+  --plano-claro: #F3F4F6;  /* Pedal claro (EQ, Ampli). */
+  --grado-1: #DC2626;
+  --grado-2: #F97316;
+  --grado-3: #EAB308;
+  --grado-4: #A855F7;
+  --grado-5: #2563EB;
+  --grado-6: #06B6D4;
+  --grado-7: #DB2777;
+  --funcion-tonica: #4C7DFF;
+  --funcion-subdominante: #E8B820;
+  --funcion-dominante: #FF7A6B;
+  --pista-10: #9AD0F5;
+  --pista-11: #F7C8D8;
+  --pista-12: #E060D9;
+  --pista-00: #A391FF;
+  --pista-01: #4C7DFF;
+  --pista-02: #4FD36A;
+  --pista-03: #F0882E;
+  --pista-04: #FF7A6B;
+  --pista-05: #2DBE8C;
+  --pista-06: #E2508A;
+  --pista-07: #8B6CEF;
+  --pista-08: #E8B820;
+  --pista-09: #1FB5C9;
+  --pista-en-grabacion: #E7E4DC;
+  --seccion-acordes: #4C7DFF;
+  --seccion-escalas: #1FB5C9;
+  --seccion-arpegios: #8B6CEF;
+  --seccion-drops: #4FD36A;
+  --seccion-libre: #E2508A;
+  --seccion-cancion: #A391FF;
+  --seccion-ejercicios: #E8B820;
+  --seccion-biblioteca: #9AD0F5;
+  --seccion-metronomo: #FF7A6B;
+  --seccion-drone: #2DBE8C;
+  --seccion-escucha: #F0882E;
+  --seccion-banda: #E060D9;
+  --color-fondo: #F3F1EC;
+  --color-fondo-alterno: #E7E4DC;
+  --color-texto: #101114;
+  --color-texto-suave: #5C6069;
+  --color-filete: #101114;
+  --color-marca: #2B53A0;
+  --color-ahora: #ACEC00;
+  --color-error: #E5484D;
+  --display: "Fjalla One", Oswald, Impact, sans-serif;
+  --texto: "Josefin Sans", "Century Gothic", "Segoe UI", sans-serif;
+  --pantalla: VT323, monospace;
+  --tp-base: 19px;
+  --tp-rotulo: 13px;
+  --tp-sello: 11px;
+  --forma-radio: 0;
+  --forma-filete: 2px;  /* Línea de tinta entre filas. Impreso: 0.75pt. */
+  --forma-filete-print: 0.75pt;
+  --forma-filete-fino-print: 0.4pt;
+  --forma-separacion: 2px;  /* Formas vecinas se separan con una línea del color del fondo, no con borde. */
+  --forma-sombra: none;
+  --forma-tactil: 44px;
+  --forma-boton-alto: 52px;
+  --forma-lado: clamp(20px, 4vw, 56px);  /* Margen lateral de la portada. */
+  --forma-radio-mesa: 16px;  /* La mesa es un panel, como la del Drone (2026-11-29). */
+  --forma-radio-pedal: 0;
+  --forma-sombra-perilla: 0 2px 0 #101114;
+  --motion-curva-suave: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --motion-curva-panel: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-curva-rebote: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --motion-rapido: 150ms;
+  --motion-medio: 350ms;
+  --motion-entrada: 700ms;
+  --motion-pulsar: 80ms;  /* La respuesta al pulsar: baja 1 px y vuelve. */
+  --motion-elegir: 150ms;  /* El color de lo elegido entra barriendo. */
+  --motion-latido: 1.04;  /* Escala del latido al tempo (más en el uno). */
+}
+
+</style>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--papel); color: var(--tinta); font-family: var(--texto); font-weight: 300;
+         font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  .lado { padding-left: var(--forma-lado); padding-right: var(--forma-lado); }
+  .ancho { max-width: 1280px; margin: 0 auto; }
+
+  /* Letra */
+  .grande { font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: 1.02; letter-spacing: .005em; }
+  h2.grande { font-size: clamp(44px, 7vw, 96px); }
+  h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 26px; line-height: 1.08; letter-spacing: .01em; }
+  .rotulo { font-weight: 600; font-size: var(--tp-rotulo); letter-spacing: .2em; text-transform: uppercase; }
+  strong { font-weight: 700; }
+
+  /* Botones: cuadrados, Josefin 600 14 px, minúscula */
+  .boton { display: inline-flex; align-items: center; gap: 10px; min-height: var(--forma-boton-alto); padding: 0 22px;
+           font: 600 14px/1 var(--texto); text-decoration: none; background: var(--tinta); color: var(--papel);
+           border: 0; cursor: pointer; transition: transform var(--motion-pulsar) var(--motion-curva-suave); }
+  .boton:active { transform: translateY(1px); }
+  .boton.linea { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+
+  /* ───── Cabecera: solo navegación, a la derecha ───── */
+  .cabecera { position: sticky; top: 0; z-index: 10; background: var(--papel); }
+  .cabecera nav { display: flex; justify-content: flex-end; gap: 4px; padding-top: 10px; padding-bottom: 10px; }
+  .cabecera a { font: 600 14px/1 var(--texto); text-decoration: none; padding: 15px 14px; white-space: nowrap; }
+  .cabecera a:hover { background: var(--tinta); color: var(--papel); }
+  /* Inicio: el nombre hace de marca; en el teléfono, las iniciales */
+  .cabecera .inicio { margin-right: auto; font: 400 20px/1 var(--display); text-transform: uppercase; padding: 12px 14px; }
+  .cabecera .inicio .corto { display: none; }
+  .cabecera .enlaces { display: flex; gap: 4px; }
+  /* Selector de idioma: tres cuadros pegados; el actual, en tinta */
+  .idiomas { display: flex; margin-left: 10px; }
+  .idiomas a { padding: 15px 10px; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+  .idiomas a[aria-current] { background: var(--tinta); color: var(--papel); }
+
+  /* ───── Hero ───── */
+  .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: end; padding-top: 32px; padding-bottom: 56px; }
+  .hero h1 { font-size: clamp(56px, 7.6vw, 124px); }
+  .hero h1 span { display: block; }
+  .hero h1 .marca { color: var(--azul-kharo); }
+  .hero .bajada { max-width: 24em; margin-top: 32px; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.4; font-weight: 400; }
+  .hero .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .hero-lado { align-self: center; justify-self: end; position: relative; width: min(100%, 360px); }
+  .hero .rol { font-family: var(--display); text-transform: uppercase; font-size: clamp(28px, 3vw, 40px); line-height: 1.05; margin-top: 16px; }
+  .foto-yo { width: 100%; }
+  .hero-lado .pegatina { position: absolute; left: -56px; bottom: -40px; }
+  .pegatina { width: 150px; height: 150px; border-radius: 50%;
+              background: var(--lima); color: var(--tinta); display: grid; place-items: center; text-align: center;
+              font: 700 15px/1.15 var(--texto); transform: rotate(-10deg); padding: 18px; }
+  .pegatina b { font-family: var(--display); font-weight: 400; font-size: 26px; text-transform: uppercase; display: block; }
+
+  .escena { position: relative; }
+
+
+  /* ───── Ornamento: marcas de tonos (corte, registro y barra de color) ───── */
+  html { overflow-x: clip; }
+  #ornamentos { position: absolute; top: 0; left: 0; width: 100%; height: 0; z-index: 5; pointer-events: none; }
+  #ornamentos > * { position: absolute; }
+  .corte { background: var(--tinta); transition: transform var(--tiempo) var(--motion-curva-suave); }
+  .corte.oculta { transform: scale(0); }
+  .registro { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--tinta);
+              transition: transform var(--tiempo) var(--motion-curva-rebote); }
+  .registro::before, .registro::after { content: ""; position: absolute; background: var(--tinta); }
+  .registro::before { left: -6px; right: -6px; top: 10px; height: 1.5px; }
+  .registro::after { top: -6px; bottom: -6px; left: 10px; width: 1.5px; }
+  .registro.oculta { transform: scale(0) rotate(-90deg); }
+  .barra { display: flex; gap: var(--forma-separacion); transition: clip-path var(--tiempo) var(--motion-curva-suave); clip-path: inset(0 0 0 0); }
+  .barra i { width: 18px; height: 18px; display: block; }
+  .barra.oculta { clip-path: inset(0 100% 0 0); }
+
+  /* ───── Scroll: tonos y fotos ───── */
+  /* Tonos: cada bloque de color sube por 22, 45, 70 y 100 %; cada escalón entra en un gesto de «elegir» */
+  .tonal { transition: background-color var(--motion-elegir) var(--motion-curva-suave), color var(--motion-elegir) var(--motion-curva-suave),
+                       padding var(--motion-medio) var(--motion-curva-suave); }
+  /* La barra de lectura: cinco cuadros a la derecha de la navegación */
+  .lectura { display: flex; gap: var(--forma-separacion); align-items: center; margin-left: 14px; }
+  .lectura i { width: 14px; height: 14px; display: block; background: var(--papel-2); }
+  @media (prefers-reduced-motion: no-preference) { .lectura i { transition: background-color var(--motion-elegir) var(--motion-curva-suave); } }
+  /* Fotos: el pie sigue al recorte */
+  .hueco figcaption { transition: none; }
+
+  /* ───── Cifras ───── */
+  .cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--forma-separacion); background: var(--papel); }
+  .cifras div { padding: 24px 24px 28px; color: var(--tinta); }
+  .cifras div:nth-child(1) { background: var(--plano-amarillo); }
+  .cifras div:nth-child(2) { background: var(--plano-verde); }
+  .cifras div:nth-child(3) { background: var(--plano-coral); }
+  .cifras b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(44px, 5vw, 72px); line-height: 1; }
+  .cifras span { font-weight: 400; font-size: 16px; display: block; max-width: 22em; margin-top: 6px; }
+
+  /* ───── Índice de casos ───── */
+  .indice { margin-top: 96px; padding-bottom: 28px; }
+  .respiro { height: 120px; }
+  
+  .filas { display: grid; gap: var(--forma-separacion); background: var(--papel); }
+  .fila { display: grid; grid-template-columns: 180px 1fr auto; gap: 32px; align-items: center; padding: 28px var(--forma-lado);
+          text-decoration: none; color: var(--tinta); transition: padding var(--motion-medio) var(--motion-curva-suave); }
+  .fila:hover { padding-left: calc(var(--forma-lado) + 18px); }
+  .fila .num { font-family: var(--display); font-size: clamp(80px, 9vw, 140px); line-height: .8; }
+  .fila h3 { font-size: clamp(28px, 3.2vw, 44px); margin-bottom: 10px; }
+  .fila p { font-weight: 400; max-width: 46em; }
+  .fila .flecha { font-family: var(--display); font-size: 56px; line-height: 1; transition: transform var(--motion-medio) var(--motion-curva-rebote); }
+  .fila:hover .flecha { transform: translateX(8px); }
+  .c-kharo { background: var(--azul-kharo); color: var(--papel) !important; }
+  .c-alejandria { background: var(--plano-naranja); }
+  .c-p3 { background: var(--plano-morado); }
+  .fila.pendiente { background: var(--papel-2); }
+
+  /* ───── Portada: cada caso es una franja de su color con el mockup de tarjetas giradas ───── */
+  .bandas { display: grid; gap: var(--forma-separacion); }
+  .banda { display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; height: clamp(380px, 38vw, 480px); overflow: hidden; position: relative;
+           text-decoration: none; color: var(--tinta); }
+  .banda.c-kharo { color: var(--papel); }
+  .banda .info { position: relative; z-index: 2; padding: 36px 40px; display: flex; flex-direction: column; gap: 10px; }
+  .banda .num { font: 400 clamp(80px, 8vw, 112px)/.8 var(--display); }
+  .banda .marca { font: 400 22px/1 var(--display); text-transform: uppercase; margin-top: 12px; }
+  .banda h3 { font-size: clamp(28px, 2.8vw, 38px); line-height: 1.02; max-width: 9em; }
+  .banda .ir { margin-top: auto; align-self: flex-start; font: 600 14px/1 var(--texto); }
+  .banda .ir::after { content: ''; display: block; height: 2px; width: 0; background: currentColor; margin-top: 6px;
+                      transition: width var(--motion-medio) var(--motion-curva-suave); }
+  .banda:hover .ir::after { width: 100%; }
+  .banda .escena { position: relative; overflow: hidden; }
+  .bandas .marco { position: absolute; display: block; border: 6px solid var(--papel); box-sizing: border-box; box-shadow: 12px 12px 0 var(--tinta);
+                   transition: transform var(--motion-medio) var(--motion-curva-suave); }
+  .bandas .m-esc { width: 76%; left: 2%; top: 15%; transform: rotate(-3deg); }
+  .bandas .m-tel { width: 25%; right: 5%; top: 7%; transform: rotate(4deg); }
+  .bandas .banda:hover .m-esc { transform: rotate(0) translateY(-8px); }
+  .bandas .banda:hover .m-tel { transform: rotate(0) translateY(-14px); }
+  @media (prefers-reduced-motion: reduce) { .bandas .marco, .banda .ir::after { transition: none; } }
+  @media (max-width: 900px) {
+    .banda { grid-template-columns: 1fr; grid-template-rows: auto 300px; height: auto; }
+    .banda .info { padding: 24px; } .banda .num { font-size: 64px; } .banda h3 { font-size: 28px; }
+    .banda .ir { margin-top: 8px; }
+    .bandas .marco { border-width: 4px; box-shadow: 8px 8px 0 var(--tinta); }
+  }
+
+  /* ───── Caso ───── */
+  .caso { margin-top: 120px; scroll-margin-top: 70px; }
+  .caso-cabeza { padding-top: 56px; padding-bottom: 56px; }
+  .caso-cabeza .num { font-family: var(--display); font-size: clamp(120px, 16vw, 240px); line-height: .78; display: block; margin-bottom: 24px; }
+  .caso-cabeza h2, .caso-cabeza h1 { max-width: 13em; }
+  .caso-cabeza h1 { font-size: clamp(44px, 7vw, 96px); }
+  .caso-marca { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
+  .caso-marca .logo { height: 72px; width: auto; fill: currentColor; flex: none; }
+  .caso-marca .logo-hueco { height: 72px; aspect-ratio: 1; display: grid; place-items: center; text-align: center;
+                            border: var(--forma-filete) dashed currentColor; font: 600 11px/1.2 var(--texto); padding: 6px; flex: none; }
+  .caso-marca b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(32px, 3.4vw, 48px); line-height: 1; }
+  .ficha { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 32px; }
+  .ficha div { font-size: 17px; font-weight: 400; }
+  .ficha .rotulo { display: block; margin-bottom: 4px; }
+
+  /* Página propia de cada caso */
+  .caso.solo { margin-top: 0; }
+  .entrada { font-size: clamp(22px, 2.2vw, 28px); font-weight: 400; line-height: 1.45; max-width: 34em; padding: 56px 0 48px; }
+  .capitulo { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 64px; padding: 56px 0; border-top: var(--forma-filete) solid var(--tinta); }
+  .capitulo > h3 { font-size: clamp(28px, 2.8vw, 40px); }
+  .capitulo .texto { max-width: 38em; }
+  .capitulo .texto p + p { margin-top: 14px; }
+  .capitulo .ancho-total { grid-column: 1 / -1; }
+  .capitulo ul { list-style: none; }
+  .capitulo li { padding: 10px 0; border-top: var(--forma-filete) solid var(--tinta); }
+  .capitulo li:last-child { border-bottom: var(--forma-filete) solid var(--tinta); }
+  .dicho { font-family: var(--display); text-transform: uppercase; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.05; max-width: 18em; margin-bottom: 24px; }
+  .caso.solo .fotos { margin-top: 0; padding-bottom: 56px; }
+  .siguiente { margin-top: 48px; }
+  .siguiente .rotulo { display: block; margin-bottom: 12px; }
+
+  /* La lectura de 8 segundos */
+  .corta { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: var(--forma-filete) solid var(--tinta); }
+  .corta div { padding: 24px 24px 28px 0; }
+  .corta div + div { padding-left: 24px; border-left: var(--forma-filete) solid var(--tinta); }
+  .corta .rotulo { display: block; margin-bottom: 8px; }
+  .corta p { font-weight: 400; }
+
+  details.larga > summary { list-style: none; cursor: pointer; margin-top: 24px; }
+  details.larga > summary::-webkit-details-marker { display: none; }
+  details.larga > summary .boton::after { content: "+"; font-family: var(--display); font-size: 22px; }
+  details.larga[open] > summary .boton::after { content: "−"; }
+  details.larga[open] > summary .boton { background: var(--tinta); color: var(--papel); }
+  .cuerpo { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 64px; padding-top: 48px; }
+  .cuerpo .completo { grid-column: 1 / -1; }
+  .cuerpo h3 { margin-bottom: 14px; }
+  .cuerpo p + p { margin-top: 12px; }
+  .cuerpo ul { list-style: none; }
+  .cuerpo li { padding: 10px 0; border-top: var(--forma-filete) solid var(--tinta); }
+  .cuerpo li:last-child { border-bottom: var(--forma-filete) solid var(--tinta); }
+
+  /* Decisiones con su porqué */
+  .decisiones { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--forma-separacion); background: var(--papel); }
+  .decisiones div { padding: 24px; }
+  .decisiones .fecha { font-weight: 600; font-size: 14px; display: block; margin-bottom: 10px; }
+  .decisiones b { display: block; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 24px; line-height: 1.1; margin-bottom: 10px; }
+
+  /* El reparto con la IA */
+  .reparto { display: grid; grid-template-columns: 1fr 1fr; gap: var(--forma-separacion); background: var(--papel); }
+  .reparto > div { padding: 24px 28px 28px; }
+  .reparto .yo { background: var(--tinta); color: var(--papel); }
+  .reparto .ia { background: var(--papel-2); }
+  .reparto .no { grid-column: 1 / -1; padding: 18px 28px; box-shadow: inset 0 0 0 2px var(--tinta); }
+  .reparto h3 { margin-bottom: 12px; }
+  .reparto li { border-color: currentColor !important; }
+
+  /* Huecos para fotos */
+  .fotos { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--forma-separacion); margin-top: 48px; }
+  .hueco { position: relative; overflow: hidden; background: var(--papel-2); grid-column: span 3; }
+  .hueco.ancha { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .hueco.cuadrada { aspect-ratio: 1; }
+  .hueco.alta { grid-column: span 2; aspect-ratio: 9 / 16; }
+  .hueco.retrato { aspect-ratio: 4 / 5; }
+  .hueco.dos { grid-column: span 2; aspect-ratio: 1; }
+  .hueco.media { grid-column: span 3; aspect-ratio: 16 / 10; }
+  /* Escritorio y teléfono como dos fotos sobre el color del caso, un poco giradas.
+     Las despega del fondo la sombra dura de la perilla, más grande (pedido de Carlos, 2026-12-08). */
+  .tarjetas { grid-column: 1 / -1; position: relative; aspect-ratio: 16 / 9; background: var(--azul-kharo); overflow: hidden; }
+  .tarjetas img { position: absolute; display: block; border: 8px solid var(--papel); box-sizing: border-box; box-shadow: 14px 14px 0 var(--tinta); }
+  .tarjetas .t-escritorio { width: 64%; left: 5%; top: 13%; transform: rotate(-2.5deg); }
+  .tarjetas .t-movil { width: 30%; right: 6%; top: 6%; transform: rotate(4deg); }
+  .hueco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hueco figcaption { position: absolute; inset: auto 0 0 0; padding: 16px 18px; font-size: 15px; font-weight: 400; }
+  .hueco figcaption b { font-weight: 700; display: block; }
+  .hueco:has(img) figcaption { display: none; }
+  .hueco::before { content: ""; position: absolute; inset: 18px; box-shadow: inset 0 0 0 2px var(--tinta); opacity: .18; }
+  .hueco:has(img)::before { display: none; }
+
+  .hueco-texto { background: var(--papel-2); padding: 2px 8px; font-weight: 600; }
+
+  /* ───── Cómo trabajo ───── */
+  .metodo { margin-top: 140px; }
+  .pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--forma-separacion); margin-top: 40px; background: var(--papel); }
+  .pasos div { padding: 24px 24px 28px; color: var(--tinta); }
+  .pasos div:nth-child(1) { background: var(--plano-celeste); }
+  .pasos div:nth-child(2) { background: var(--plano-lavanda); }
+  .pasos div:nth-child(3) { background: var(--plano-rosa-palido); }
+  .pasos div:nth-child(4) { background: var(--plano-hierba); }
+  .pasos b { display: block; font-family: var(--display); font-weight: 400; font-size: 64px; line-height: 1; margin-bottom: 12px; }
+
+  /* ───── Habilidades ───── */
+  /* Habilidades: el título arriba y los cuatro grupos a lo ancho, debajo. Cada habilidad es una fila con su filete. */
+  .habilidades { margin-top: 140px; }
+  .habilidades h2 { margin-bottom: 48px; }
+  .grupos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; }
+  .grupos h3 { font-size: 22px; padding: 12px 14px; margin-bottom: 10px; color: var(--tinta); }
+  .grupos > div:nth-child(1) h3 { background: var(--plano-cian); }
+  .grupos > div:nth-child(2) h3 { background: var(--plano-amarillo); }
+  .grupos > div:nth-child(3) h3 { background: var(--plano-rosa); }
+  .grupos > div:nth-child(4) h3 { background: var(--plano-verde); }
+  @media (max-width: 1100px) { .grupos { grid-template-columns: repeat(2, 1fr); } }
+  .grupos ul { margin: 0; padding: 0; }
+  .grupos li { list-style: none; font-weight: 400; padding: 11px 2px; border-bottom: 1px solid color-mix(in srgb, var(--tinta) 18%, transparent); }
+
+  /* ───── Contacto ───── */
+  .contacto { margin-top: 160px; background: var(--tinta); color: var(--papel); padding-top: 96px; padding-bottom: 96px; }
+  .contacto h2 { font-size: clamp(56px, 10vw, 150px); }
+  .contacto p { font-size: 21px; font-weight: 400; max-width: 30em; margin-top: 28px; }
+  .contacto .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .contacto .boton { background: var(--papel); color: var(--tinta); }
+  .contacto .boton.linea { background: transparent; color: var(--papel); }
+  .contacto .hueco-texto { background: var(--azul-kharo); }
+  footer { padding-top: 24px; padding-bottom: 32px; font-size: 14px; font-weight: 400; }
+
+  /* ───── Movimiento: cada gesto, un tiempo o menos ───── */
+  @media (prefers-reduced-motion: no-preference) {
+    .pegatina { animation: pega var(--motion-medio) var(--motion-curva-rebote) both 1s; }
+    @keyframes pega { from { transform: rotate(-30deg) scale(0); } }
+    .hero h1 span { animation: sube var(--motion-entrada) var(--motion-curva-suave) both; }
+    .hero h1 span + span { animation-delay: 120ms; }
+    @keyframes sube { from { clip-path: inset(0 0 100% 0); transform: translateY(30%); } }
+    .aparece { opacity: 0; transform: translateY(24px); transition: opacity var(--motion-medio) var(--motion-curva-suave), transform var(--motion-medio) var(--motion-curva-suave); }
+    .aparece.visto { opacity: 1; transform: none; }
+  }
+
+  /* ───── Pantallas estrechas ───── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 24px; }
+    .hero-lado { justify-self: start; width: min(100%, 300px); margin-left: 40px; }
+    .pegatina { width: 120px; height: 120px; }
+    .cifras { grid-template-columns: 1fr; }
+    .pasos { grid-template-columns: 1fr 1fr; }
+    .fila { grid-template-columns: 1fr; gap: 12px; }
+    .fila .flecha { display: none; }
+    .capitulo { grid-template-columns: 1fr; }
+    .corta, .decisiones, .reparto, .cuerpo, .grupos { grid-template-columns: 1fr; }
+    .corta div + div { padding-left: 0; border-left: 0; border-top: var(--forma-filete) solid var(--tinta); }
+    .hueco, .hueco.dos { grid-column: 1 / -1; }
+    .hueco.alta { grid-column: span 3; }
+    .cabecera { padding-left: 8px; padding-right: 8px; }
+    .cabecera nav { justify-content: space-between; gap: 0; }
+    .cabecera a { padding: 15px 6px; }
+    .cabecera .inicio { padding: 12px 6px; }
+    .cabecera .inicio .completo { display: none; }
+    .cabecera .inicio .corto { display: inline; }
+    .cabecera nav { flex-wrap: wrap; }
+    .cabecera .enlaces { order: 3; width: 100%; justify-content: space-between; gap: 0; }
+    .idiomas { margin-left: auto; }
+    .idiomas a { padding: 12px 9px; }
+    .tarjetas { aspect-ratio: 4 / 5; }
+    .tarjetas .t-escritorio { width: 88%; left: 4%; top: 8%; }
+    .tarjetas img { box-shadow: 8px 8px 0 var(--tinta); border-width: 5px; }
+    .tarjetas .t-movil { width: 50%; right: 5%; top: auto; bottom: 4%; }
+    .hueco.media { grid-column: 1 / -1; }
+    .lectura { position: absolute; left: 0; right: 0; bottom: -4px; margin: 0; }
+    .lectura i { flex: 1; height: 4px; }
+  }
+
+  /* ───── Logo del proyecto en sangrado, esquina superior derecha ───── */
+  .caso-cabeza { position: relative; overflow: hidden; }
+  .caso-cabeza > .ancho { position: relative; z-index: 1; }
+  .logo-sangrado { position: absolute; z-index: 0; fill: currentColor; pointer-events: none; }
+  .logo-sangrado.falta { display: grid; place-items: center; text-align: center; border: var(--forma-filete) dashed currentColor;
+                         font: 600 13px/1.3 var(--texto); aspect-ratio: 106 / 148; }
+  /* A · Esquina: grande y cortado por arriba y por la derecha */
+  .sangra-a .logo-sangrado { height: 82%; top: -14%; right: -6%; }
+  /* B · Marca de agua: enorme, en un tono del mismo color, detrás del texto */
+  .sangra-b .logo-sangrado { height: 105%; top: -18%; right: -7%; fill: color-mix(in srgb, currentColor 22%, transparent); }
+  .sangra-b .logo-sangrado.falta { color: color-mix(in srgb, currentColor 40%, transparent); }
+  /* C · Placa: un cuadro de papel pegado a la esquina, con el logo en el color del caso */
+  .sangra-c .logo-sangrado { top: 0; right: 0; width: clamp(130px, 17vw, 230px); height: clamp(130px, 17vw, 230px); padding: clamp(20px, 2.6vw, 36px);
+                             background: var(--papel); fill: var(--azul-kharo); }
+  .sangra-c.c-alejandria .logo-sangrado.falta { color: var(--tinta); border: 0; aspect-ratio: auto; }
+  .sangra-c h1 { max-width: min(13em, calc(100% - clamp(150px, 19vw, 260px))); }
+  .sangra-c.c-alejandria .logo-sangrado { fill: var(--plano-naranja); }
+  /* D · Columna: el logo ocupa la altura de la cabecera y se sale por la derecha */
+  .sangra-d .logo-sangrado { height: 118%; top: -9%; right: -14%; }
+  /* E · Acostado: girado un cuarto de vuelta, cortado por arriba y por la derecha */
+  .sangra-e .logo-sangrado { height: 120%; top: -48%; right: 2%; transform: rotate(-90deg); }
+  /* Alejandr.ía: el grabado de la lectora en el azul de la marca (#213e84, primary de Sof.ía en su DESIGN.md),
+     abajo a la derecha. Es color de la marca ajena, no un token de Kharo. */
+  .c-alejandria { --azul-alejandria: #213e84; }
+  .sangra-b.c-alejandria .logo-sangrado { top: auto; bottom: -46%; right: 6%; height: 125%; fill: var(--azul-alejandria); }
+  @media (max-width: 900px) {
+    .sangra-b.c-alejandria .logo-sangrado { top: auto; bottom: -18%; right: -30%; height: 56%; }
+    .sangra-a .logo-sangrado { height: 48%; top: -8%; right: -12%; }
+    .sangra-b .logo-sangrado { height: 62%; top: -10%; right: -14%; }
+    .sangra-d .logo-sangrado { height: 70%; right: -26%; }
+    .sangra-e .logo-sangrado { height: 60%; top: -20%; right: -24%; }
+    .caso-cabeza .num { position: relative; }
+  }
+
+</style>
+</head>
+<body>
+
+<header class="cabecera lado">
+  <nav class="ancho" aria-label="Secciones">
+    <a class="inicio" href="index.html#" aria-label="Inicio"><span class="completo">Carlos Moreno</span><span class="corto">CM</span></a>
+    <span class="enlaces">
+      <a href="index.html#trabajos">trabajos</a>
+      <a href="index.html#metodo">cómo trabajo</a>
+      <a href="index.html#habilidades">habilidades</a>
+      <a href="#contacto">contacto</a>
+    </span>
+    <span class="idiomas"><a href="kharo.html" lang="es" hreflang="es" aria-current="true">es</a><a href="kharo-en.html" lang="en" hreflang="en">en</a><a href="kharo-pt.html" lang="pt" hreflang="pt">pt</a></span>
+  </nav>
+</header>
+
+
+<main>
+<article class="caso solo" id="kharo">
+  <header class="caso-cabeza c-kharo lado sangra-b">
+    <svg class="logo-sangrado" viewBox="0 0 106.41 148.52" aria-hidden="true"><path d="M81.18,132.31c3.74-.59,7.36-1.59,10.82-2.93-.14.59-.29,1.19-.45,1.78l-.02.04c-4.26,12.62-18.52,19.95-32.33,16.42-.17-.04-.34-.09-.51-.13l-39.15-9.98c-.99-.24-1.94-.55-2.86-.89-6.56-2.45-11.59-7.14-14.33-12.84,11.73-6.14,28.79-10.36,46.59,1.29,11.02,7.2,22.08,8.82,32.24,7.23Z"/><path d="M93.37,110.4c.15,2.59.15,5.2-.02,7.82-10.93,5.91-24.94,8.58-39.51-1.65-20.28-14.24-39.86-9.81-53.69-2.62-.32-2.91-.15-5.9.54-8.88v-.05c.52-1.76,1.12-3.46,1.79-5.14v-.02c1.19-3.03,2.59-5.93,4.17-8.67,10.75-3.79,24.05-4.28,37.8,5.37,11.02,7.74,22.08,9.47,32.24,7.76,5.45-.91,10.64-2.8,15.44-5.28l1.42,11.35h-.18Z"/><path d="M98.65,66.7c-1.76,2.65-3.14,4.67-3.14,4.67l-2.96,4.79c-.35.49-.66,1-.94,1.54-.45.82-.8,1.71-1.05,2.65-.23.83-.37,1.66-.43,2.51-.12,1.72.09,3.42.62,4.99l.29,2.34c-11.21,6.76-26.13,10.53-41.68-.38-12.59-8.84-24.91-10.49-35.75-8.73l9.21-11.69c1.28-1.08,2.36-2.43,3.14-3.97l.02-.03c.38-.77.71-1.59.95-2.46.34-1.28.49-2.56.46-3.8-.03-.92-.15-1.82-.37-2.69,4.28-.02,8.76.68,13.36,2.37-1.28,3.19-1.71,6.74-1.11,10.38,1.77,10.58,11.78,17.72,22.37,15.95,7.13-1.19,12.7-6.13,15.04-12.46,2.14-.03,4.26-.25,6.34-.59,5.51-.92,10.76-2.85,15.61-5.37Z"/><path d="M106.21,51.55c-7.04,5.99-17.03,12.27-28.39,12.81-.05-.54-.11-1.08-.2-1.62-1.77-10.58-11.79-17.74-22.37-15.97-3.9.65-7.33,2.42-10.02,4.93-6.64-2.74-13.09-3.71-19.18-3.51-.23-5.56.28-11.22,1.56-16.87.06-.32.14-.63.22-.95l.02-.03c1.91-6.9,9.15-10.93,16.18-9.01,1.29.35,2.48.88,3.54,1.54l2.2,1.72,6.17,4.8c.4.55.95,1,1.63,1.26.12.06.26.11.4.14,1.57.43,3.2-.22,4.06-1.51.22-.32.25-.79.35-1.17.11-.4.29-.71.28-1.11l6.91-25.3c.34-1.23,1.63-1.97,2.86-1.63l10.38,2.85c1.23.34,1.97,1.62,1.63,2.86l-10.27,37.51c-1.14,4.14,1.31,8.42,5.45,9.55,1.26.35,2.56.37,3.76.09,4.94.08,10.82-9.61,11.53-10.79.02-.02.02-.05.03-.06.03-.05.05-.06.05-.06,1.31-2.39,4.13-3.65,6.85-2.89,1.92.52,3.36,1.91,4.02,3.63v.02s.02.02.02.03c.02.03.02.06.03.12.03.14.06.37.11.66.03.2.08.42.11.68,0,.06.02.14.03.22.02.14.03.28.05.43.02.18.05.37.06.55.17,1.65.26,3.85-.05,6.08Z"/></svg>
+    <div class="ancho">
+      <span class="num">01</span>
+      <div class="caso-marca"><b>Kharo Studio</b></div>
+      <h1 class="grande">Diagramas que comunican</h1>
+      <div class="ficha">
+        <div><span class="rotulo">Rol</span>Todo el producto</div>
+        <div><span class="rotulo">Equipo</span>Solo, con IA</div>
+        <div><span class="rotulo">Año</span>2026 · 6 meses</div>
+        <div><span class="rotulo">Estado</span>Beta cerrada, gratis</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="lado ancho">
+    <p class="entrada">Kharo es una app gratis para estudiar guitarra sin profesor. Muestra en el mástil escalas, arpegios y acordes con el nombre de cada nota, y los hace sonar. Funciona en el computador y en el teléfono, y está en beta cerrada.</p>
+
+    <div class="corta aparece">
+      <div><span class="rotulo">Resultado</span>
+        <p>Presenté la app a una beca de talento en una escuela de música y la gané.</p></div>
+      <div><span class="rotulo">Mi rol</span>
+        <p>Es un proyecto mío. Hice la investigación, el diseño y el sistema, y dirigí a la IA, que escribió casi todo el código.</p></div>
+      <div><span class="rotulo">El sistema</span>
+        <p>Los tokens de diseño viven en un solo archivo y de ahí salen el CSS y las variables de Figma. Un auditor avisa cuando un color o una letra no sale de ese archivo.</p></div>
+    </div>
+  </div>
+
+  <div class="lado ancho">
+    <div class="fotos">
+      <div class="tarjetas" aria-label="Kharo Studio en escritorio y en el teléfono">
+        <img class="t-escritorio" src="fotos/kharo-portada.jpg" alt="El Taller de Kharo Studio en el computador">
+        <img class="t-movil" src="fotos/kharo-telefono.jpg" alt="El mismo Taller en el teléfono">
+      </div>
+    </div>
+
+    <section class="capitulo"><h3>Lo gratis solo ponía puntos</h3><div class="texto">
+      <p>Todo empezó cuando quise enseñarle arpegios y escalas a un amigo. Terminé dibujando diagramas a mano, feos y difíciles de leer, y me puse a buscar una herramienta gratis que los hiciera por mí.</p>
+      <p>La única que encontré ponía puntos en el mástil y ya. No decía qué nota era cada punto, no sonaba y no te dejaba ver un arpegio o una tríada completos. Los cursos y las plataformas que sí lo hacen bien son de pago. Si estudias solo y sin plata, te quedas con PDFs sueltos, y cada uno dibuja el mástil a su manera.</p>
+      <p>También quería ver hasta dónde llegan hoy las herramientas de IA cuando las usa alguien que diseña pero no escribe la mayor parte del código.</p>
+    </div></section>
+
+    <section class="capitulo"><h3>Cinco versiones de cada cosa</h3><div class="texto">
+      <p>Para cada función le pido a la IA cinco versiones distintas, y le pido que se arriesgue. Las uso una por una y me quedo con la que se entiende y además se ve bien. Casi nunca es la primera.</p>
+      <p>A veces una versión se va por un camino que no lleva a ningún lado. Cuando pasa, vuelvo a una anterior y sigo desde ahí.</p>
+    </div></section>
+    <div class="fotos">
+      <figure class="hueco ancha"><img src="fotos/kharo-variantes.jpg" alt="El Drone de Kharo antes y después" onerror="this.remove()">
+        <figcaption><b>FOTO · kharo-variantes.jpg · 16:10</b>El Drone, antes y después</figcaption></figure>
+    </div>
+
+    <section class="capitulo"><h3>Del prototipo de Gemini a hoy</h3><div class="texto">
+      <p>El diagrama es lo que más veces rehíce. El primero lo armé con Gemini y era muy básico; se notaba que lo había hecho una IA. Lo fui puliendo versión tras versión hasta que dejó de parecerlo.</p>
+      <p>Lo otro que más cambió fue Banda, las pistas de acompañamiento para tocar encima.</p>
+    </div></section>
+    <div class="fotos">
+      <figure class="hueco media"><img src="fotos/kharo-antes.jpg" alt="El primer prototipo del diagrama, hecho con Gemini" onerror="this.remove()">
+        <figcaption><b>FOTO · kharo-antes.jpg · 16:10</b>El prototipo de Gemini</figcaption></figure>
+      <figure class="hueco media"><img src="fotos/kharo-hoy.jpg" alt="El Taller de Kharo hoy, con una escala en el mástil" onerror="this.remove()">
+        <figcaption><b>FOTO · kharo-hoy.jpg · 16:10</b>El Taller hoy</figcaption></figure>
+    </div>
+
+    <section class="capitulo"><h3>Tres decisiones</h3><div class="ancho-total">
+      <div class="decisiones">
+        <div class="c-kharo"><span class="fecha">en los ejercicios</span><b>Ejercicios con objetivo</b>
+          Al principio podías armar tus propios ejercicios. Lo quité, porque no había forma de saber si un ejercicio era bueno o malo. Ahora hay grupos ya armados por objetivo, como arpegios o drops, para que sepas qué practicar sin un profesor al lado.</div>
+        <div class="c-kharo"><span class="fecha">en el mástil</span><b>De pie o acostado</b>
+          Cada material gratis dibuja el mástil a su manera, unos en vertical y otros en horizontal. La app te deja elegir, y así lo que ves en pantalla se parece a lo que tienes en el PDF.</div>
+        <div class="c-kharo"><span class="fecha">en los controles</span><b>Pedales en vez de menús</b>
+          Las primeras versiones eran tediosas, con listas largas de ajustes. Los convertí en pedales de guitarra. Cada pedal junta sus funciones en un color, y quien toca ya sabe cómo se usa una pedalera.</div>
+      </div></div></section>
+
+    <section class="capitulo"><h3>Lo que la IA no ve</h3><div class="texto">
+      <p class="dicho">La IA no entiende que algo no se entiende.</p>
+      <p>Te da una pantalla que parece terminada y, cuando la usas, no sabes dónde tocar. Eso solo lo descubres probando a mano, y ahí la IA no te ahorra tiempo.</p>
+    </div>
+      <div class="ancho-total"><div class="reparto">
+        <div class="yo"><h3>Lo decidí yo</h3><ul>
+          <li>Qué función se hace y para qué</li>
+          <li>Cuál de las cinco versiones se queda</li>
+          <li>Cuándo volver a una versión anterior</li></ul></div>
+        <div class="ia"><h3>Lo hizo la IA</h3><ul>
+          <li>Casi todo el código. Entiendo la estructura y el CSS; la lógica difícil la escribe la IA y yo la pruebo</li>
+          <li>Las versiones de cada pantalla y los wireframes</li></ul></div>
+      </div></div></section>
+
+    <section class="capitulo"><h3>Qué sigue</h3><div class="texto">
+      <p>La app está en beta cerrada y todavía no la he probado con estudiantes ni con profesores. Eso es lo siguiente: ver dónde se pierde la gente cuando la usa sin mí al lado.</p>
+      <p>También aprendí tarde que un proyecto de este tamaño necesita su sistema de diseño desde el principio. Lo armé cuando ya había muchas pantallas, y la próxima etapa es terminarlo.</p>
+    </div></section>
+
+    <div class="siguiente">
+      <span class="rotulo">Siguiente caso</span>
+      <div class="filas"><a class="fila c-alejandria" href="alejandria.html">
+        <span class="num">02</span>
+        <div><h3>Design system con alma editorial</h3><p>Alejandr.ía · en equipo de tres, para una startup colombiana de IA</p></div>
+        <span class="flecha">→</span></a></div>
+    </div>
+  </div>
+</article>
+<div class="respiro"></div>
+</main>
+
+<!-- ═════════ CONTACTO ═════════ -->
+<section class="contacto lado escena" id="contacto">
+  <div class="ancho">
+    <h2 class="grande">Escríbeme</h2>
+    <p>Estoy en Bogotá, Colombia (UTC−5). Trabajo en remoto o presencial.</p>
+    <div class="acciones">
+      <a class="boton" href="mailto:carlosmorenocaro17@gmail.com">carlosmorenocaro17@gmail.com</a>
+      <a class="boton linea" href="https://www.linkedin.com/in/carlos-moreno-86682036b/" target="_blank" rel="noopener">linkedin</a>
+      <a class="boton linea" href="cv.html">ver cv</a>
+    </div>
+  </div>
+</section>
+<footer class="lado"><div class="ancho">Hecha con el sistema de diseño de Kharo: colores en tokens, Fjalla One y Josefin Sans.</div></footer>
+<div id="ornamentos" aria-hidden="true"></div>
+<script>
+  // ── Ornamento y scroll: marcas de tonos, tonos y fotos ──
+  const capa = document.getElementById('ornamentos');
+  const sinMov = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TIEMPO = 60000 / 72;                      // un tiempo a 72 bpm
+  document.documentElement.style.setProperty('--tiempo', `${Math.round(TIEMPO)}ms`);
+  const CABECERA = 68;
+  const TONOS = [22, 45, 70, 100];
+  const pag = el => { const r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; };
+  const pieza = (cls, css) => { const d = document.createElement('div'); d.className = cls; Object.assign(d.style, css); capa.appendChild(d); return d; };
+  const px = n => `${Math.round(n)}px`;
+  const lim = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  // Un color por cosa.
+  const colorDe = el => el.classList.contains('c-kharo') ? 'azul-kharo' : el.classList.contains('c-alejandria') ? 'plano-naranja'
+                      : el.classList.contains('c-p3') ? 'plano-morado' : el.classList.contains('contacto') ? 'tinta' : null;
+  const tono = (c, k) => k >= 100 ? `var(--${c})` : `color-mix(in srgb, var(--${c}) ${k}%, var(--papel))`;
+
+  // ── Marcas de tonos: corte en las esquinas, registro y la barra del proyecto al 100, 70, 45 y 22 % ──
+  // Se dibujan al entrar en pantalla la primera vez; al volver a medir (abrir un caso, cambiar el ancho) aparecen ya puestas.
+  let ojosMarcas = [];
+  const marcas = (animar) => {
+    ojosMarcas.forEach(o => o.disconnect()); ojosMarcas = []; capa.replaceChildren();
+    const L = 22, sep = 10;
+    document.querySelectorAll('.caso-cabeza, .hueco.ancha, .contacto, .filas, .bandas').forEach(el => {
+      if (!el.offsetParent) return;
+      const r = pag(el), ps = [];
+      [[r.x, r.y, -1, -1], [r.x + r.w, r.y, 1, -1], [r.x, r.y + r.h, -1, 1], [r.x + r.w, r.y + r.h, 1, 1]].forEach(([x, y, sx, sy]) => {
+        ps.push(pieza('corte', { left: px(sx < 0 ? x - sep - L : x + sep), top: px(y - .5), width: px(L), height: '1px', transformOrigin: sx < 0 ? 'right' : 'left' }));
+        ps.push(pieza('corte', { left: px(x - .5), top: px(sy < 0 ? y - sep - L : y + sep), width: '1px', height: px(L), transformOrigin: sy < 0 ? 'bottom' : 'top' }));
+      });
+      if (el.matches('.caso-cabeza, .contacto')) ps.push(pieza('registro', { left: px(r.x + r.w / 2 - 11), top: px(r.y - 40) }));
+      const c = colorDe(el);
+      if (el.matches('.caso-cabeza') && c) {
+        const b = pieza('barra', { left: px(r.x + r.w - 5 * 20 - 12), top: px(r.y + r.h + 14) });
+        [...TONOS].reverse().forEach(k => { const i = document.createElement('i'); i.style.background = tono(c, k); b.appendChild(i); });
+        const t = document.createElement('i'); t.style.background = 'var(--tinta)'; b.appendChild(t);
+        ps.push(b);
+      }
+      if (!animar || sinMov) return;
+      ps.forEach(p => p.classList.add('oculta'));
+      const o = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; o.disconnect();
+        ps.forEach((p, n) => setTimeout(() => p.classList.remove('oculta'), n * 60)); }, { threshold: .3 });
+      o.observe(el); ojosMarcas.push(o);
+    });
+  };
+
+  // ── Tonos ──
+  // El avance de un bloque es cuánto de él se ve: 0 al asomar, 1 cuando se ve entero o llena el 60 % de la pantalla.
+  // Mientras siga en pantalla no baja de escalón; vuelve a pálido solo cuando sale del todo por abajo.
+  const bloques = [...document.querySelectorAll('.fila, .banda, .caso-cabeza, .contacto')].filter(colorDe)
+    .map(el => ({ el, c: colorDe(el), paso: -1 }));
+  const visto = el => { const r = el.getBoundingClientRect();
+    const dentro = Math.min(r.bottom, innerHeight) - Math.max(r.top, CABECERA);
+    return lim(dentro / Math.min(r.height, (innerHeight - CABECERA) * .6)); };
+  const pintaBloque = (b, paso) => {
+    if (paso === b.paso) return; b.paso = paso;
+    const k = TONOS[paso];
+    b.el.style.backgroundColor = tono(b.c, k);
+    if (k < 100) b.el.style.setProperty('color', 'var(--tinta)', 'important'); else b.el.style.removeProperty('color');
+  };
+  const tonos = () => bloques.forEach(b => {
+    const r = b.el.getBoundingClientRect();
+    if (r.top >= innerHeight) { pintaBloque(b, 0); return; }          // salió por abajo: vuelve a empezar
+    const paso = Math.min(3, Math.floor(visto(b.el) * 4 + .001));
+    pintaBloque(b, Math.max(paso, b.paso));
+  });
+
+  // La barra de lectura: cinco cuadros que se llenan con lo leído, en el color del caso o del contacto; fuera de ellos, gris.
+  const barra = document.createElement('div'); barra.className = 'lectura'; barra.setAttribute('aria-hidden', 'true');
+  barra.innerHTML = '<i></i><i></i><i></i><i></i><i></i>';
+  document.querySelector('.cabecera nav').append(barra);
+  const cuadros = [...barra.children];
+  const secciones = [...document.querySelectorAll('.caso, .contacto')];
+  const lectura = () => {
+    const centro = innerHeight / 2;
+    const s = secciones.find(el => { const r = el.getBoundingClientRect(); return r.top < centro && r.bottom > centro; });
+    const c = s ? colorDe(s.querySelector('.caso-cabeza') || s) : 'gris';
+    const p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    cuadros.forEach((q, n) => { q.style.backgroundColor = p * 5 > n + .5 ? `var(--${c})` : ''; });
+  };
+
+  // ── Fotos (con inercia) ──
+  // Cada efecto tiene una meta que sale del scroll y un valor actual que se le acerca un 14 % por fotograma.
+  const avance = (el, hasta = .35) => { const r = el.getBoundingClientRect(); return lim((innerHeight - r.top) / (innerHeight * (1 - hasta))); };
+  const efectos = [];
+  document.querySelectorAll('.fotos').forEach(grupo => {
+    let n = 0;
+    grupo.querySelectorAll('.hueco').forEach(el => {
+      const img = el.querySelector('img'), pie = el.querySelector('figcaption');
+      if (el.classList.contains('ancha')) {
+        // La foto ancha entra recortada por los lados y se abre a todo el ancho; el pie sigue al recorte.
+        efectos.push({ meta: () => avance(el, .3), aplica: p => { const m = (1 - p) * 16, v = m * .6;
+          el.style.clipPath = `inset(${v.toFixed(2)}% ${m.toFixed(2)}%)`;
+          if (pie) { pie.style.left = `${m.toFixed(2)}%`; pie.style.bottom = `${v.toFixed(2)}%`; }
+          if (img) img.style.transform = `scale(${(1 + (1 - p) * .12).toFixed(4)})`; } });
+      } else {
+        // Las pequeñas suben desde abajo, una columna tras otra.
+        const retraso = n++ * .06;
+        efectos.push({ meta: () => lim(avance(el, .45) * 1.15 - retraso), aplica: p => {
+          el.style.clipPath = `inset(${((1 - p) * 30).toFixed(2)}% 0 0 0)`;
+          if (img) img.style.transform = `scale(${(1 + (1 - p) * .12).toFixed(4)})`; } });
+      }
+    });
+  });
+  // El número de cada caso sube hasta 32 px: va más rápido que la página y nunca toca el titular.
+  document.querySelectorAll('.caso-cabeza .num').forEach(num => {
+    const cab = num.closest('.caso-cabeza');
+    efectos.push({ meta: () => lim((innerHeight - cab.getBoundingClientRect().top) / innerHeight), aplica: p => {
+      num.style.transform = `translateY(${(-32 * p).toFixed(2)}px)`; } });
+  });
+
+  let rafId = 0;
+  const fotograma = () => {
+    let sigue = false;
+    efectos.forEach(e => { const meta = e.meta(), d = meta - e.cur;
+      if (Math.abs(d) > .001) { e.cur += d * .14; sigue = true; } else e.cur = meta;
+      e.aplica(e.cur); });
+    rafId = sigue ? requestAnimationFrame(fotograma) : 0;
+  };
+  const alScroll = () => { tonos(); lectura(); if (!sinMov && !rafId) rafId = requestAnimationFrame(fotograma); };
+
+  // Arranque: estado inicial calculado ya, sin animar y sin esperar a las letras (así no hay destello).
+  if (sinMov) {
+    bloques.forEach(b => b.el.classList.remove('tonal'));
+    lectura(); addEventListener('scroll', lectura, { passive: true });
+  } else {
+    tonos(); bloques.forEach(b => b.el.classList.add('tonal'));
+    efectos.forEach(e => { e.cur = e.meta(); e.aplica(e.cur); });
+    lectura();
+    addEventListener('scroll', alScroll, { passive: true });
+    addEventListener('resize', alScroll);
+  }
+  // Las marcas miden posiciones: se montan con las letras cargadas y solo ellas se vuelven a medir.
+  document.fonts.ready.then(() => marcas(true));
+  let espera; const remide = () => { clearTimeout(espera); espera = setTimeout(() => { marcas(false); alScroll(); }, 150); };
+  let anchoPrevio = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== anchoPrevio) { anchoPrevio = innerWidth; remide(); } });
+  document.addEventListener('toggle', remide, true);
+
+  // Aparecer al entrar en pantalla.
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visto'); obs.unobserve(e.target); }
+  }), { threshold: .2 });
+  document.querySelectorAll('.aparece').forEach(el => obs.observe(el));
+
+  // Las cifras ruedan una vez (dura un tiempo: 500 ms).
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const obsC = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, fin = +el.dataset.cifra, t0 = performance.now();
+      const paso = t => { const k = Math.min(1, (t - t0) / 500);
+        el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(paso); };
+      requestAnimationFrame(paso); obsC.unobserve(el);
+    }), { threshold: .6 });
+    document.querySelectorAll('[data-cifra]').forEach(el => obsC.observe(el));
+  }
+
+</script>
+</body>
+</html>
