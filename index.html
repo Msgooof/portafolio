@@ -540,6 +540,19 @@
   .lienzo { grid-template-columns: 1fr 1fr; gap: 18px; }
 }
 
+/* ═════════ Antes y después del caso Kharo (2026-12-16) ═════════ */
+.antes-despues { display: grid; grid-template-columns: 1fr auto 1fr; gap: 32px; align-items: center; margin: 56px 0 72px; }
+.antes-despues figure { margin: 0; }
+.ad-rotulo { display: block; font: 400 clamp(56px, 7vw, 112px)/.85 var(--display); text-transform: uppercase; margin-bottom: 20px; }
+.antes-despues img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: left top; border: 6px solid var(--papel); box-shadow: 12px 12px 0 var(--tinta); }
+.antes-despues figcaption { font-size: 16px; margin-top: 22px; }
+.ad-flecha { font: 400 clamp(56px, 6vw, 96px)/1 var(--display); padding-top: 60px; }
+@media (max-width: 900px) {
+  .antes-despues { grid-template-columns: 1fr; gap: 20px; }
+  .ad-flecha { transform: rotate(90deg); justify-self: center; padding: 0; }
+  .antes-despues img { border-width: 4px; box-shadow: 8px 8px 0 var(--tinta); }
+}
+
 </style>
 </head>
 <body>
@@ -587,8 +600,8 @@
       <p>Alejandr.ía, una startup colombiana de herramientas con IA. Diseñamos entre tres su design system.</p></div>
       <a class="boton linea" href="alejandria.html">conoce el caso</a></li>
     <li><div><h3>Investigador <span class="dura">(9 meses)</span></h3>
-      <p>Semillero de Diseño, Innovación y Nuevas Tecnologías, Universidad Nacional de Colombia.</p></div>
-      <span class="hueco-texto">HUECO · enlace a la página del semillero</span></li>
+      <p>Semillero de Diseño, Innovación y Nuevas Tecnologías, Universidad Nacional de Colombia. Hago investigación con usuarios, prototipos de papel y pruebas de usabilidad.</p></div>
+      <a class="boton linea" href="https://www.instagram.com/unaldint/" target="_blank" rel="noopener">conoce el semillero</a></li>
     <li><div><h3>Creador de Kharo Studio <span class="dura">(10 meses)</span></h3>
       <p>Una app para estudiar guitarra. La diseñé, armé su design system y la construí con IA.</p></div>
       <a class="boton linea" href="kharo.html">conoce el caso</a></li>

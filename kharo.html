@@ -540,6 +540,19 @@
   .lienzo { grid-template-columns: 1fr 1fr; gap: 18px; }
 }
 
+/* ═════════ Antes y después del caso Kharo (2026-12-16) ═════════ */
+.antes-despues { display: grid; grid-template-columns: 1fr auto 1fr; gap: 32px; align-items: center; margin: 56px 0 72px; }
+.antes-despues figure { margin: 0; }
+.ad-rotulo { display: block; font: 400 clamp(56px, 7vw, 112px)/.85 var(--display); text-transform: uppercase; margin-bottom: 20px; }
+.antes-despues img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: left top; border: 6px solid var(--papel); box-shadow: 12px 12px 0 var(--tinta); }
+.antes-despues figcaption { font-size: 16px; margin-top: 22px; }
+.ad-flecha { font: 400 clamp(56px, 6vw, 96px)/1 var(--display); padding-top: 60px; }
+@media (max-width: 900px) {
+  .antes-despues { grid-template-columns: 1fr; gap: 20px; }
+  .ad-flecha { transform: rotate(90deg); justify-self: center; padding: 0; }
+  .antes-despues img { border-width: 4px; box-shadow: 8px 8px 0 var(--tinta); }
+}
+
 </style>
 </head>
 <body>
@@ -620,11 +633,14 @@
       <p>El diagrama es lo que más veces rehíce. El primero lo armé con Gemini y era muy básico; se notaba que lo había hecho una IA. Lo fui puliendo versión tras versión hasta que dejó de parecerlo.</p>
       <p>Lo otro que más cambió fue Banda, las pistas de acompañamiento para tocar encima. Las dos están en el recorrido de abajo.</p>
     </div></section>
-    <div class="fotos">
-      <figure class="hueco media"><img src="fotos/kharo-antes.jpg" alt="El primer prototipo del diagrama, hecho con Gemini" onerror="this.remove()">
-        <figcaption><b>FOTO · kharo-antes.jpg · 16:10</b>El prototipo de Gemini</figcaption></figure>
-      <figure class="hueco media"><img src="fotos/kharo-hoy.jpg" alt="El Taller de Kharo hoy, con una escala en el mástil" onerror="this.remove()">
-        <figcaption><b>FOTO · kharo-hoy.jpg · 16:10</b>El Taller hoy</figcaption></figure>
+    <div class="antes-despues">
+      <figure><span class="ad-rotulo">Antes</span>
+        <img src="fotos/kharo-antes.jpg" alt="El primer prototipo del diagrama, hecho con Gemini">
+        <figcaption>El prototipo de Gemini</figcaption></figure>
+      <span class="ad-flecha" aria-hidden="true">→</span>
+      <figure><span class="ad-rotulo">Después</span>
+        <img src="fotos/kharo-hoy.jpg" alt="El Taller de Kharo hoy, con una escala en el mástil">
+        <figcaption>El Taller hoy</figcaption></figure>
     </div>
 
     <section class="capitulo recorrido" id="recorrido"><h2 class="grande">La app, sección por sección</h2>
