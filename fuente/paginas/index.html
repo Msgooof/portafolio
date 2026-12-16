@@ -1,14 +1,14 @@
 <!-- titulo: Carlos Moreno · Diseñador UX -->
-<!-- descripcion: Carlos Moreno, diseñador UX. Design systems y aplicaciones prototipadas con IA. -->
+<!-- descripcion: Carlos Moreno, diseñador UX. Diseño de interfaces, design systems y aplicaciones prototipadas con IA. -->
 <main>
 <!-- ═════════ HERO ═════════ -->
 <div class="escena">
 <section class="hero lado ancho">
   <div>
     <h1 class="grande"><span>Carlos</span><span class="marca">Moreno</span></h1>
-    <p class="bajada">Soy un diseñador UX que crea design systems y aplicaciones prototipadas con IA.</p>
+    <p class="bajada">Diseñador UX. Diseño interfaces y design systems, y prototipo aplicaciones con IA.</p>
     <div class="acciones">
-      <a class="boton" href="#trabajos">ver los casos</a>
+      <a class="boton" href="#trabajos">revisa mis casos</a>
       <a class="boton linea" href="#contacto">escríbeme</a>
     </div>
   </div>
@@ -19,43 +19,60 @@
 </section>
 </div>
 
-<!-- ═════════ CIFRAS ═════════ -->
+<!-- ═════════ MI EXPERIENCIA ═════════ -->
+<!-- Antes eran tres cifras en tres colores. La revisión del 2026-12-12 pidió título, rol primero y un solo color. -->
 <div class="escena">
-<section class="lado ancho" aria-label="Cifras">
-  <div class="cifras">
-    <div><b data-cifra="6">6</b><span>meses como diseñador UX</span></div>
-    <div><b data-cifra="9">9</b><span>meses en DINT, el semillero de investigación en experiencia de usuario de la Universidad Nacional de Colombia</span></div>
-    <div><b data-cifra="2">2</b><span>design systems: uno propio y otro en equipo</span></div>
-  </div>
+<section class="experiencia lado ancho" id="experiencia">
+  <h2 class="grande">Mi experiencia</h2>
+  <ol class="cargos">
+    <li><div><h3>Diseñador UX <span class="dura">(4 meses)</span></h3>
+      <p>Alejandr.ía, una startup colombiana de herramientas con IA. Diseñamos entre tres su design system.</p></div>
+      <a class="boton linea" href="alejandria.html">conoce el caso</a></li>
+    <li><div><h3>Investigador <span class="dura">(9 meses)</span></h3>
+      <p>Semillero de Diseño, Innovación y Nuevas Tecnologías, Universidad Nacional de Colombia.</p></div>
+      <span class="hueco-texto">HUECO · enlace a la página del semillero</span></li>
+    <li><div><h3>Creador de Kharo Studio <span class="dura">(10 meses)</span></h3>
+      <p>Una app para estudiar guitarra. La diseñé, armé su design system y la construí con IA.</p></div>
+      <a class="boton linea" href="kharo.html">conoce el caso</a></li>
+  </ol>
+  <p class="sistemas">He diseñado dos design systems: <b>Kharo</b> y <b>Alejandr.ía</b>.</p>
 </section>
 
 <!-- ═════════ ÍNDICE ═════════ -->
 <section class="indice" id="trabajos">
-  <h2 class="grande lado ancho">Dos casos</h2>
+  <h2 class="grande lado ancho">Creación de design systems</h2>
 </section>
 </div>
 <!-- Cada caso, una franja de su color con el mockup de tarjetas giradas (opción A de opciones-mockups.html, 2026-12-08) -->
 <section class="bandas lado ancho">
-  <a class="banda c-kharo" href="kharo.html">
-    <div class="info"><span class="num">01</span><b class="marca">Kharo Studio</b><h3>Diagramas que comunican</h3><span class="ir">ver el caso →</span></div>
-    <div class="escena"><img class="marco m-esc" src="fotos/kharo-portada.jpg" alt="Kharo Studio en el computador"><img class="marco m-tel" src="fotos/kharo-telefono.jpg" alt="Kharo Studio en el teléfono"></div>
-  </a>
-  <a class="banda c-alejandria" href="alejandria.html">
-    <div class="info"><span class="num">02</span><b class="marca">Alejandr.ía</b><h3>Design system con alma editorial</h3><span class="ir">ver el caso →</span></div>
-    <div class="escena"><img class="marco m-esc" src="fotos/alejandria-escritorio.jpg" alt="La landing de Sof.ía en el computador"><img class="marco m-tel" src="fotos/alejandria-telefono.jpg" alt="La landing de Sof.ía en el teléfono"></div>
-  </a>
+  <div class="banda c-kharo">
+    <div class="info"><b class="marca">Kharo Studio</b><h3>Una app para estudiar guitarra, construida con IA</h3>
+      <span class="rol-b">Creador de la app y de su design system</span>
+      <div class="acciones"><a class="boton" href="kharo.html">conoce el proceso</a><a class="boton linea" href="https://kharomusicchordsgenerator.vercel.app" target="_blank" rel="noopener">conoce la aplicación</a></div></div>
+    <a class="escena" href="kharo.html" tabindex="-1" aria-hidden="true"><img class="marco m-esc" src="fotos/kharo-portada.jpg" alt=""><img class="marco m-tel" src="fotos/kharo-telefono.jpg" alt=""></a>
+  </div>
+  <div class="banda c-alejandria">
+    <div class="info"><b class="marca">Alejandr.ía</b><h3>El design system de una startup de herramientas con IA</h3>
+      <span class="rol-b">Uno de los tres creadores del sistema</span>
+      <div class="acciones"><a class="boton" href="alejandria.html">conoce el proceso</a></div></div>
+    <a class="escena" href="alejandria.html" tabindex="-1" aria-hidden="true"><img class="marco m-esc" src="fotos/alejandria-escritorio.jpg" alt=""><img class="marco m-tel" src="fotos/alejandria-telefono.jpg" alt=""></a>
+  </div>
   <!-- Caso 03: escondido hasta que Carlos lo elija (2026-12-08). -->
 </section>
 
 <!-- ═════════ CÓMO TRABAJO ═════════ -->
 <div class="escena">
 <section class="metodo lado ancho" id="metodo">
-  <h2 class="grande">Cómo trabajo</h2>
+  <div class="metodo-cabeza">
+    <h2 class="grande">Cómo trabajo</h2>
+    <img class="yo-circulo" src="fotos/carlos.jpg" alt="Carlos Moreno" onerror="this.remove()">
+  </div>
   <div class="pasos aparece">
-    <div><b>1</b><h3>Mapeo</h3><p>Antes de la primera pantalla dibujo el sistema: quién lo usa y cómo se relacionan sus piezas.</p></div>
-    <div><b>2</b><h3>Decido</h3><p>Escribo cada regla con su fecha y su porqué, en un archivo que leen el equipo y la IA.</p></div>
-    <div><b>3</b><h3>Construyo con IA</h3><p>Pido cinco variantes de cada función y me quedo con la que se entiende y se ve bien. La IA escribe el código y yo pruebo cada pantalla a mano.</p></div>
-    <div><b>4</b><h3>Ajusto y vuelvo atrás</h3><p>Publico, uso lo que hice y corrijo. Si una rama se complica, vuelvo a una versión anterior. Cuando algo falla por una regla, corrijo la regla y con ella cada pantalla que la usa.</p></div>
+    <div><b>1</b><h3>Investigo el contexto</h3><p>Antes de la primera pantalla entiendo quién lo va a usar, qué necesita y qué existe ya.</p></div>
+    <div><b>2</b><h3>Ideo</h3><p>Abro varias ideas para cada problema y las comparo antes de quedarme con una.</p></div>
+    <div><b>3</b><h3>Decido y documento</h3><p>Escribo cada regla del sistema con su fecha y su porqué, en un archivo que leen el equipo y la IA.</p></div>
+    <div><b>4</b><h3>Prototipo con IA</h3><p>Pido cinco variantes de cada función y pruebo cada pantalla a mano. La IA escribe el código.</p></div>
+    <div><b>5</b><h3>Itero</h3><p>Uso lo que hice y corrijo. Si algo falla por una regla, cambio la regla y con ella cada pantalla que la usa.</p></div>
   </div>
 </section>
 
@@ -63,19 +80,17 @@
 <section class="habilidades lado ancho" id="habilidades">
   <h2 class="grande">Lo que sé hacer</h2>
   <div class="grupos">
-    <div><h3>Producto y UX</h3><ul>
-      <li>Diseño de producto</li><li>Investigación con usuarios</li><li>Arquitectura de información</li>
-      <li>Diseño de interacción</li><li>Pruebas de usabilidad</li><li>UX writing</li></ul></div>
+    <div><h3>UX</h3><ul>
+      <li>Investigación con usuarios y pruebas de usabilidad</li><li>Arquitectura de información</li><li>UX writing</li></ul></div>
     <div><h3>Sistemas</h3><ul>
-      <li>Design systems</li><li>Design tokens (DTCG)</li><li>Componentes y variables en Figma</li>
-      <li>Documentación de decisiones</li><li>Accesibilidad (WCAG)</li><li>Diseño editorial e impreso</li></ul></div>
+      <li>Design systems</li><li>Componentes y variables en Figma</li><li>Documentación de decisiones</li>
+      <li>HTML y CSS, nivel básico</li><li>Java, nivel básico</li></ul></div>
     <div><h3>Construcción con IA</h3><ul>
-      <li>Prototipado interactivo</li><li>Claude y Claude Code</li><li>Flujos con agentes</li>
-      <li>Validación automática</li><li>Motion para interfaz y video</li></ul></div>
-    <div><h3>Además</h3><ul>
-      <li>Pensamiento estratégico</li><li>Pensamiento sistémico</li><li>Bases de Java</li><li>Bases de HTML y CSS</li>
-      <li>Español, nativo</li><li>Inglés, B2+</li><li>Portugués, B2</li></ul></div>
+      <li>Prototipado interactivo</li><li>Claude y Claude Code</li><li>Flujos con agentes</li><li>Motion para interfaz y video</li></ul></div>
+    <div><h3>Habilidades blandas</h3><ul>
+      <li>Pensamiento estratégico</li><li>Pensamiento sistémico</li><li>Escucha activa</li><li>Comunicación asertiva</li></ul></div>
   </div>
+  <p class="idiomas-l"><span class="rotulo">Idiomas</span> Español, nativo · Inglés, B2+ · Portugués, B2</p>
 </section>
 <div class="respiro"></div>
 </div>

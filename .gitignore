@@ -8,3 +8,24 @@ fuente/paginas/opciones-*.html
 fotos/Foto de carlos.jpg
 fotos/Proyectos/
 fotos/kharo-diagrama.jpg
+# Material para LinkedIn: no va en la web
+linkedin/
+# Borradores: no se publican hasta que Carlos los apruebe
+borradores/
+borrador-*.html
+fuente/paginas/borrador-*.html
+# Cuaderno de viaje (preguntas y respuestas personales)
+fuente/cuaderno*
+# Capturas de Prime y del lienzo que no salen en el caso
+fotos/prime/00-inicio.jpg
+fotos/prime/05-libre.jpg
+fotos/prime/07-escucha.jpg
+fotos/prime/10-metronomo.jpg
+fotos/prime/11-biblioteca.jpg
+fotos/prime/13-foro.jpg
+fotos/prime/14-tienda.jpg
+fotos/prime/15-telefono.jpg
+fotos/sistema/04-moleculas.jpg
+fotos/sistema/05-organismos.jpg
+fotos/sistema/06-obra.jpg
+fotos/sistema/08-movimiento.jpg

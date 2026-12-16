@@ -1,7 +1,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body { background: var(--papel); color: var(--tinta); font-family: var(--texto); font-weight: 300;
-         font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+         font-size: 20px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   img { display: block; max-width: 100%; }
   .lado { padding-left: var(--forma-lado); padding-right: var(--forma-lado); }
@@ -14,17 +14,21 @@
   .rotulo { font-weight: 600; font-size: var(--tp-rotulo); letter-spacing: .2em; text-transform: uppercase; }
   strong { font-weight: 700; }
 
-  /* Botones: cuadrados, Josefin 600 14 px, minúscula */
-  .boton { display: inline-flex; align-items: center; gap: 10px; min-height: var(--forma-boton-alto); padding: 0 22px;
-           font: 600 14px/1 var(--texto); text-decoration: none; background: var(--tinta); color: var(--papel);
+  /* Botones: cuadrados, Josefin 600, minúscula. El principal va en azul Kharo para que invite a hacer clic
+     (revisión del 2026-12-12); el secundario, en línea. A 16 px y no a 14: la revisión pidió letra más grande. */
+  .boton { display: inline-flex; align-items: center; gap: 10px; min-height: calc(var(--forma-boton-alto) + 8px); padding: 0 26px;
+           font: 600 16px/1 var(--texto); text-decoration: none; background: var(--azul-kharo); color: var(--papel);
            border: 0; cursor: pointer; transition: transform var(--motion-pulsar) var(--motion-curva-suave); }
   .boton:active { transform: translateY(1px); }
+  .boton:hover { background: var(--tinta); color: var(--papel); }
+  .boton .flecha-b { font-family: var(--display); font-size: 20px; }
   .boton.linea { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+  .boton.linea:hover { background: var(--tinta); color: var(--papel); box-shadow: none; }
 
   /* ───── Cabecera: solo navegación, a la derecha ───── */
   .cabecera { position: sticky; top: 0; z-index: 10; background: var(--papel); }
   .cabecera nav { display: flex; justify-content: flex-end; gap: 4px; padding-top: 10px; padding-bottom: 10px; }
-  .cabecera a { font: 600 14px/1 var(--texto); text-decoration: none; padding: 15px 14px; white-space: nowrap; }
+  .cabecera a { font: 600 16px/1 var(--texto); text-decoration: none; padding: 15px 14px; white-space: nowrap; }
   .cabecera a:hover { background: var(--tinta); color: var(--papel); }
   /* Inicio: el nombre hace de marca; en el teléfono, las iniciales */
   .cabecera .inicio { margin-right: auto; font: 400 20px/1 var(--display); text-transform: uppercase; padding: 12px 14px; }
@@ -81,21 +85,27 @@
   /* Fotos: el pie sigue al recorte */
   .hueco figcaption { transition: none; }
 
-  /* ───── Cifras ───── */
-  .cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--forma-separacion); background: var(--papel); }
-  .cifras div { padding: 24px 24px 28px; color: var(--tinta); }
-  .cifras div:nth-child(1) { background: var(--plano-amarillo); }
-  .cifras div:nth-child(2) { background: var(--plano-verde); }
-  .cifras div:nth-child(3) { background: var(--plano-coral); }
-  .cifras b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(44px, 5vw, 72px); line-height: 1; }
-  .cifras span { font-weight: 400; font-size: 16px; display: block; max-width: 22em; margin-top: 6px; }
+  /* ───── Mi experiencia ─────
+     Un solo color para todo (revisión del 2026-12-12): es una misma categoría, y así los casos resaltan.
+     El rol manda; la duración va entre paréntesis y más pequeña. */
+  .experiencia { padding-top: 24px; }
+  .experiencia h2 { margin-bottom: 32px; }
+  .cargos { list-style: none; border-top: var(--forma-filete) solid var(--tinta); }
+  .cargos li { display: grid; grid-template-columns: 1fr auto; gap: 12px 40px; align-items: center; padding: 28px 0;
+               border-bottom: var(--forma-filete) solid var(--tinta); }
+  .cargos h3 { font-size: clamp(28px, 3vw, 40px); }
+  .cargos .dura { font-family: var(--texto); font-weight: 400; text-transform: none; font-size: .55em; letter-spacing: 0; white-space: nowrap; }
+  .cargos p { font-weight: 400; max-width: 40em; margin-top: 8px; }
+  .cargos .boton { justify-self: end; }
+  .sistemas { font-weight: 400; font-size: clamp(22px, 2.2vw, 28px); margin-top: 28px; max-width: 34em; }
+  .sistemas b { font-weight: 600; }
 
   /* ───── Índice de casos ───── */
-  .indice { margin-top: 96px; padding-bottom: 28px; }
+  .indice { margin-top: 120px; padding-bottom: 28px; }
   .respiro { height: 120px; }
   
   .filas { display: grid; gap: var(--forma-separacion); background: var(--papel); }
-  .fila { display: grid; grid-template-columns: 180px 1fr auto; gap: 32px; align-items: center; padding: 28px var(--forma-lado);
+  .fila { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; padding: 28px var(--forma-lado);
           text-decoration: none; color: var(--tinta); transition: padding var(--motion-medio) var(--motion-curva-suave); }
   .fila:hover { padding-left: calc(var(--forma-lado) + 18px); }
   .fila .num { font-family: var(--display); font-size: clamp(80px, 9vw, 140px); line-height: .8; }
@@ -110,17 +120,18 @@
 
   /* ───── Portada: cada caso es una franja de su color con el mockup de tarjetas giradas ───── */
   .bandas { display: grid; gap: var(--forma-separacion); }
-  .banda { display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; height: clamp(380px, 38vw, 480px); overflow: hidden; position: relative;
+  .banda { display: grid; grid-template-columns: minmax(300px, 1fr) 1.6fr; height: clamp(440px, 40vw, 520px); overflow: hidden; position: relative;
            text-decoration: none; color: var(--tinta); }
   .banda.c-kharo { color: var(--papel); }
   .banda .info { position: relative; z-index: 2; padding: 36px 40px; display: flex; flex-direction: column; gap: 10px; }
-  .banda .num { font: 400 clamp(80px, 8vw, 112px)/.8 var(--display); }
-  .banda .marca { font: 400 22px/1 var(--display); text-transform: uppercase; margin-top: 12px; }
-  .banda h3 { font-size: clamp(28px, 2.8vw, 38px); line-height: 1.02; max-width: 9em; }
-  .banda .ir { margin-top: auto; align-self: flex-start; font: 600 14px/1 var(--texto); }
-  .banda .ir::after { content: ''; display: block; height: 2px; width: 0; background: currentColor; margin-top: 6px;
-                      transition: width var(--motion-medio) var(--motion-curva-suave); }
-  .banda:hover .ir::after { width: 100%; }
+  /* El nombre del proyecto es lo más grande; debajo, qué es y qué hice. Sin número (revisión del 2026-12-12). */
+  .banda .marca { font: 400 clamp(48px, 5vw, 76px)/.95 var(--display); text-transform: uppercase; }
+  .banda h3 { font-family: var(--texto); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.3; max-width: 16em; }
+  .banda .rol-b { font-weight: 600; font-size: 17px; max-width: 18em; }
+  .banda .acciones { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+  /* Sobre el azul del caso Kharo, el botón azul no se vería: ahí va en papel con tinta */
+  .banda.c-kharo .boton:not(.linea) { background: var(--papel); color: var(--tinta); }
+  .banda .boton:hover { background: var(--tinta); color: var(--papel); box-shadow: none; }
   .banda .escena { position: relative; overflow: hidden; }
   .bandas .marco { position: absolute; display: block; border: 6px solid var(--papel); box-sizing: border-box; box-shadow: 12px 12px 0 var(--tinta);
                    transition: transform var(--motion-medio) var(--motion-curva-suave); }
@@ -128,27 +139,28 @@
   .bandas .m-tel { width: 25%; right: 5%; top: 7%; transform: rotate(4deg); }
   .bandas .banda:hover .m-esc { transform: rotate(0) translateY(-8px); }
   .bandas .banda:hover .m-tel { transform: rotate(0) translateY(-14px); }
-  @media (prefers-reduced-motion: reduce) { .bandas .marco, .banda .ir::after { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .bandas .marco { transition: none; } }
   @media (max-width: 900px) {
     .banda { grid-template-columns: 1fr; grid-template-rows: auto 300px; height: auto; }
-    .banda .info { padding: 24px; } .banda .num { font-size: 64px; } .banda h3 { font-size: 28px; }
-    .banda .ir { margin-top: 8px; }
+    .banda .info { padding: 24px; } .banda .marca { font-size: 44px; }
+    .banda .acciones { margin-top: 12px; }
     .bandas .marco { border-width: 4px; box-shadow: 8px 8px 0 var(--tinta); }
   }
 
   /* ───── Caso ───── */
   .caso { margin-top: 120px; scroll-margin-top: 70px; }
   .caso-cabeza { padding-top: 56px; padding-bottom: 56px; }
-  .caso-cabeza .num { font-family: var(--display); font-size: clamp(120px, 16vw, 240px); line-height: .78; display: block; margin-bottom: 24px; }
   .caso-cabeza h2, .caso-cabeza h1 { max-width: 13em; }
-  .caso-cabeza h1 { font-size: clamp(44px, 7vw, 96px); }
+  .caso-cabeza h1 { font-size: clamp(32px, 4vw, 56px); }
   .caso-marca { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
   .caso-marca .logo { height: 72px; width: auto; fill: currentColor; flex: none; }
   .caso-marca .logo-hueco { height: 72px; aspect-ratio: 1; display: grid; place-items: center; text-align: center;
                             border: var(--forma-filete) dashed currentColor; font: 600 11px/1.2 var(--texto); padding: 6px; flex: none; }
-  .caso-marca b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(32px, 3.4vw, 48px); line-height: 1; }
+  .caso-marca b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(72px, 11vw, 168px); line-height: .9; }
+  .caso-cabeza .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .caso-cabeza.c-kharo .boton:not(.linea) { background: var(--papel); color: var(--tinta); }
   .ficha { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 32px; }
-  .ficha div { font-size: 17px; font-weight: 400; }
+  .ficha div { font-size: 19px; font-weight: 400; }
   .ficha .rotulo { display: block; margin-bottom: 4px; }
 
   /* Página propia de cada caso */
@@ -190,7 +202,7 @@
   /* Decisiones con su porqué */
   .decisiones { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--forma-separacion); background: var(--papel); }
   .decisiones div { padding: 24px; }
-  .decisiones .fecha { font-weight: 600; font-size: 14px; display: block; margin-bottom: 10px; }
+  .decisiones .fecha { font-weight: 600; font-size: 16px; display: block; margin-bottom: 10px; }
   .decisiones b { display: block; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 24px; line-height: 1.1; margin-bottom: 10px; }
 
   /* El reparto con la IA */
@@ -218,7 +230,7 @@
   .tarjetas .t-escritorio { width: 64%; left: 5%; top: 13%; transform: rotate(-2.5deg); }
   .tarjetas .t-movil { width: 30%; right: 6%; top: 6%; transform: rotate(4deg); }
   .hueco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hueco figcaption { position: absolute; inset: auto 0 0 0; padding: 16px 18px; font-size: 15px; font-weight: 400; }
+  .hueco figcaption { position: absolute; inset: auto 0 0 0; padding: 16px 18px; font-size: 17px; font-weight: 400; }
   .hueco figcaption b { font-weight: 700; display: block; }
   .hueco:has(img) figcaption { display: none; }
   .hueco::before { content: ""; position: absolute; inset: 18px; box-shadow: inset 0 0 0 2px var(--tinta); opacity: .18; }
@@ -228,37 +240,45 @@
 
   /* ───── Cómo trabajo ───── */
   .metodo { margin-top: 140px; }
-  .pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--forma-separacion); margin-top: 40px; background: var(--papel); }
-  .pasos div { padding: 24px 24px 28px; color: var(--tinta); }
+  /* Cabeza del método: el título y la foto en círculo (revisión del 2026-12-12) */
+  .metodo-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+  .yo-circulo { width: clamp(120px, 14vw, 180px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; flex: none; }
+  .metodo .intro { font-weight: 400; font-size: clamp(22px, 2.2vw, 28px); max-width: 34em; margin-top: 24px; }
+  .pasos { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--forma-separacion); margin-top: 40px; background: var(--papel); }
+  .pasos div { padding: 24px 22px 28px; color: var(--tinta); }
+  .pasos h3 { font-size: 30px; margin-bottom: 12px; }
+  .pasos p { font-weight: 400; font-size: 19px; }
+  .pasos div:nth-child(5) { background: var(--plano-amarillo); }
   .pasos div:nth-child(1) { background: var(--plano-celeste); }
   .pasos div:nth-child(2) { background: var(--plano-lavanda); }
   .pasos div:nth-child(3) { background: var(--plano-rosa-palido); }
   .pasos div:nth-child(4) { background: var(--plano-hierba); }
-  .pasos b { display: block; font-family: var(--display); font-weight: 400; font-size: 64px; line-height: 1; margin-bottom: 12px; }
+  .pasos b { display: block; font-weight: 600; font-size: 15px; letter-spacing: .2em; margin-bottom: 10px; }
 
   /* ───── Habilidades ───── */
   /* Habilidades: el título arriba y los cuatro grupos a lo ancho, debajo. Cada habilidad es una fila con su filete. */
   .habilidades { margin-top: 140px; }
   .habilidades h2 { margin-bottom: 48px; }
   .grupos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; }
-  .grupos h3 { font-size: 22px; padding: 12px 14px; margin-bottom: 10px; color: var(--tinta); }
+  .grupos h3 { font-size: 24px; padding: 12px 14px; margin-bottom: 10px; color: var(--tinta); }
   .grupos > div:nth-child(1) h3 { background: var(--plano-cian); }
   .grupos > div:nth-child(2) h3 { background: var(--plano-amarillo); }
   .grupos > div:nth-child(3) h3 { background: var(--plano-rosa); }
   .grupos > div:nth-child(4) h3 { background: var(--plano-verde); }
-  @media (max-width: 1100px) { .grupos { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 1100px) { .grupos { grid-template-columns: repeat(2, 1fr); } .pasos { grid-template-columns: repeat(3, 1fr); } }
   .grupos ul { margin: 0; padding: 0; }
   .grupos li { list-style: none; font-weight: 400; padding: 11px 2px; border-bottom: 1px solid color-mix(in srgb, var(--tinta) 18%, transparent); }
 
   /* ───── Contacto ───── */
   .contacto { margin-top: 160px; background: var(--tinta); color: var(--papel); padding-top: 96px; padding-bottom: 96px; }
   .contacto h2 { font-size: clamp(56px, 10vw, 150px); }
-  .contacto p { font-size: 21px; font-weight: 400; max-width: 30em; margin-top: 28px; }
+  .contacto p { font-size: 22px; font-weight: 400; max-width: 30em; margin-top: 28px; }
   .contacto .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-  .contacto .boton { background: var(--papel); color: var(--tinta); }
+  .contacto .boton:hover { background: var(--papel); color: var(--tinta); }
   .contacto .boton.linea { background: transparent; color: var(--papel); }
+  .contacto .boton.linea:hover { background: var(--papel); color: var(--tinta); }
   .contacto .hueco-texto { background: var(--azul-kharo); }
-  footer { padding-top: 24px; padding-bottom: 32px; font-size: 14px; font-weight: 400; }
+  footer { padding-top: 24px; padding-bottom: 32px; font-size: 16px; font-weight: 400; }
 
   /* ───── Movimiento: cada gesto, un tiempo o menos ───── */
   @media (prefers-reduced-motion: no-preference) {
@@ -276,8 +296,8 @@
     .hero { grid-template-columns: 1fr; padding-top: 24px; }
     .hero-lado { justify-self: start; width: min(100%, 300px); margin-left: 40px; }
     .pegatina { width: 120px; height: 120px; }
-    .cifras { grid-template-columns: 1fr; }
-    .pasos { grid-template-columns: 1fr 1fr; }
+    .pasos { grid-template-columns: 1fr; }
+    .cargos li { grid-template-columns: 1fr; } .cargos .boton { justify-self: start; }
     .fila { grid-template-columns: 1fr; gap: 12px; }
     .fila .flecha { display: none; }
     .capitulo { grid-template-columns: 1fr; }
@@ -335,5 +355,74 @@
     .sangra-b .logo-sangrado { height: 62%; top: -10%; right: -14%; }
     .sangra-d .logo-sangrado { height: 70%; right: -26%; }
     .sangra-e .logo-sangrado { height: 60%; top: -20%; right: -24%; }
-    .caso-cabeza .num { position: relative; }
   }
+
+  /* Idiomas: una línea aparte bajo las habilidades */
+  .idiomas-l { margin-top: 40px; font-weight: 400; }
+  .idiomas-l .rotulo { margin-right: 16px; }
+  .banda > .escena { display: block; }
+
+  /* Trazabilidad del design system: cifras y capas (revisión del 2026-12-12) */
+  .traza { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--forma-separacion); background: var(--papel); }
+  .traza div { background: var(--papel-2); padding: 22px 22px 26px; }
+  .traza b { display: block; font: 400 clamp(44px, 5vw, 72px)/1 var(--display); }
+  .traza span { display: block; font-weight: 400; margin-top: 6px; }
+  .capas { list-style: none; counter-reset: capa; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 24px; }
+  .capitulo .capas li { border-top: 0; border-bottom: 0; border-left: var(--forma-filete) solid var(--tinta); padding: 4px 18px 4px 18px; font-weight: 400; }
+  .capas li b { display: block; font: 400 24px/1.1 var(--display); text-transform: uppercase; margin-bottom: 6px; }
+  .capas li b::after { content: "  →"; }
+  .capas li:last-child b::after { content: ""; }
+  @media (max-width: 900px) { .traza, .capas { grid-template-columns: 1fr 1fr; } .capitulo .capas li { margin-bottom: 16px; } }
+  /* La ficha y el titular no se meten debajo de la marca de agua de Alejandr.ía */
+  .caso-cabeza h1 { text-wrap: balance; }
+  @media (min-width: 901px) { .sangra-b.c-alejandria .ficha { max-width: 60%; } }
+
+/* ═════════ Recorrido de Kharo: secciones desplegables (2026-12-16) ═════════ */
+.capitulo.recorrido { display: block; }
+.recorrido > h2 { margin-bottom: 12px; }
+.recorrido > .texto { margin-bottom: 40px; }
+.recorrido > .recorrido-mas { margin: 40px 0 0; }
+.recorrido-lista { border-top: var(--forma-filete) solid var(--tinta); }
+.rec { border-bottom: 1px solid color-mix(in srgb, var(--tinta) 22%, transparent); }
+.rec > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 84px 1fr 200px 44px; gap: 24px; align-items: center; padding: 22px 0; }
+.rec > summary::-webkit-details-marker { display: none; }
+.rec > summary:focus-visible { outline: 3px solid var(--azul-kharo); outline-offset: 4px; }
+.rec-cab { display: flex; flex-direction: column; gap: 6px; }
+.rec-num { font: 400 64px/.8 var(--display); }
+.rec-grupo { font: 600 13px/1 var(--texto); letter-spacing: .2em; text-transform: uppercase; }
+.rec-titulo { font: 400 32px/1 var(--display); text-transform: uppercase; }
+.rec-avance { font-size: 16px; max-width: 44em; }
+.rec-mini { width: 200px; aspect-ratio: 16/10; object-fit: cover; object-position: left top; display: block; border: 3px solid var(--papel); box-shadow: 6px 6px 0 var(--tinta);
+            transition: transform var(--motion-medio) var(--motion-curva-suave); }
+.rec > summary:hover .rec-mini { transform: rotate(-2deg) translateY(-4px); }
+.rec-abre { width: 44px; height: 44px; border: var(--forma-filete) solid var(--tinta); position: relative; }
+.rec-abre::before, .rec-abre::after { content: ''; position: absolute; left: 50%; top: 50%; width: 16px; height: 2px; background: var(--tinta); transform: translate(-50%,-50%);
+            transition: transform var(--motion-medio) var(--motion-curva-suave); }
+.rec-abre::after { transform: translate(-50%,-50%) rotate(90deg); }
+.rec[open] .rec-abre { background: var(--tinta); }
+.rec[open] .rec-abre::before, .rec[open] .rec-abre::after { background: var(--papel); }
+.rec[open] .rec-abre::after { transform: translate(-50%,-50%) rotate(0); }
+.rec[open] .rec-mini { visibility: hidden; }
+.rec-cuerpo { display: grid; grid-template-columns: 3fr 2fr; gap: 40px; align-items: start; padding: 8px 0 48px 108px; }
+.rec-foto { margin: 0; position: sticky; top: 100px; }
+.rec-foto img { display: block; width: 100%; border: 6px solid var(--papel); box-shadow: 12px 12px 0 var(--tinta); }
+.rec-texto p { margin: 0 0 12px; font-size: 17px; }
+.rec-rotulo { font: 600 12px/1.4 var(--texto); letter-spacing: .2em; text-transform: uppercase; margin: 0 0 8px; }
+.rec-rotulo + p { margin-top: 0; }
+.rec-texto p + .rec-rotulo { margin-top: 26px; padding-top: 18px; border-top: var(--forma-filete) solid var(--tinta); }
+.lienzo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-bottom: 48px; }
+.lienzo figure { margin: 0; }
+.lienzo img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: left top; border: 4px solid var(--papel); box-shadow: 8px 8px 0 var(--tinta); }
+.lienzo .lz-grande { grid-column: 1 / -1; }
+.lienzo .lz-grande img { border-width: 6px; box-shadow: 12px 12px 0 var(--tinta); }
+.lienzo figcaption { font-size: 14px; margin-top: 14px; }
+@media (prefers-reduced-motion: reduce) { .rec-mini, .rec-abre::before, .rec-abre::after { transition: none; } }
+@media (max-width: 900px) {
+  .rec > summary { grid-template-columns: 52px 1fr 44px; gap: 14px; }
+  .rec-mini { grid-column: 2; grid-row: 2; width: 100%; box-shadow: 4px 4px 0 var(--tinta); }
+  .rec-num { font-size: 44px; } .rec-titulo { font-size: 24px; } .rec-avance { font-size: 14px; }
+  .rec-cuerpo { grid-template-columns: 1fr; gap: 20px; padding-left: 0; }
+  .rec-foto { position: static; }
+  .rec-foto img { border-width: 4px; box-shadow: 8px 8px 0 var(--tinta); }
+  .lienzo { grid-template-columns: 1fr 1fr; gap: 18px; }
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kharo Studio · Carlos Moreno · Designer UX</title>
-<meta name="description" content="Caso Kharo Studio: diagramas de guitarra que comunicam.">
+<meta name="description" content="Caso Kharo Studio: um app para estudar guitarra, com seu design system, construído com IA.">
 <!-- GENERADO por fuente/armar.py desde fuente/ y los tokens de Kharo. No editar aquí: edita fuente/ y vuelve a armar. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -114,7 +114,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body { background: var(--papel); color: var(--tinta); font-family: var(--texto); font-weight: 300;
-         font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+         font-size: 20px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   img { display: block; max-width: 100%; }
   .lado { padding-left: var(--forma-lado); padding-right: var(--forma-lado); }
@@ -127,17 +127,21 @@
   .rotulo { font-weight: 600; font-size: var(--tp-rotulo); letter-spacing: .2em; text-transform: uppercase; }
   strong { font-weight: 700; }
 
-  /* Botones: cuadrados, Josefin 600 14 px, minúscula */
-  .boton { display: inline-flex; align-items: center; gap: 10px; min-height: var(--forma-boton-alto); padding: 0 22px;
-           font: 600 14px/1 var(--texto); text-decoration: none; background: var(--tinta); color: var(--papel);
+  /* Botones: cuadrados, Josefin 600, minúscula. El principal va en azul Kharo para que invite a hacer clic
+     (revisión del 2026-12-12); el secundario, en línea. A 16 px y no a 14: la revisión pidió letra más grande. */
+  .boton { display: inline-flex; align-items: center; gap: 10px; min-height: calc(var(--forma-boton-alto) + 8px); padding: 0 26px;
+           font: 600 16px/1 var(--texto); text-decoration: none; background: var(--azul-kharo); color: var(--papel);
            border: 0; cursor: pointer; transition: transform var(--motion-pulsar) var(--motion-curva-suave); }
   .boton:active { transform: translateY(1px); }
+  .boton:hover { background: var(--tinta); color: var(--papel); }
+  .boton .flecha-b { font-family: var(--display); font-size: 20px; }
   .boton.linea { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+  .boton.linea:hover { background: var(--tinta); color: var(--papel); box-shadow: none; }
 
   /* ───── Cabecera: solo navegación, a la derecha ───── */
   .cabecera { position: sticky; top: 0; z-index: 10; background: var(--papel); }
   .cabecera nav { display: flex; justify-content: flex-end; gap: 4px; padding-top: 10px; padding-bottom: 10px; }
-  .cabecera a { font: 600 14px/1 var(--texto); text-decoration: none; padding: 15px 14px; white-space: nowrap; }
+  .cabecera a { font: 600 16px/1 var(--texto); text-decoration: none; padding: 15px 14px; white-space: nowrap; }
   .cabecera a:hover { background: var(--tinta); color: var(--papel); }
   /* Inicio: el nombre hace de marca; en el teléfono, las iniciales */
   .cabecera .inicio { margin-right: auto; font: 400 20px/1 var(--display); text-transform: uppercase; padding: 12px 14px; }
@@ -194,21 +198,27 @@
   /* Fotos: el pie sigue al recorte */
   .hueco figcaption { transition: none; }
 
-  /* ───── Cifras ───── */
-  .cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--forma-separacion); background: var(--papel); }
-  .cifras div { padding: 24px 24px 28px; color: var(--tinta); }
-  .cifras div:nth-child(1) { background: var(--plano-amarillo); }
-  .cifras div:nth-child(2) { background: var(--plano-verde); }
-  .cifras div:nth-child(3) { background: var(--plano-coral); }
-  .cifras b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(44px, 5vw, 72px); line-height: 1; }
-  .cifras span { font-weight: 400; font-size: 16px; display: block; max-width: 22em; margin-top: 6px; }
+  /* ───── Mi experiencia ─────
+     Un solo color para todo (revisión del 2026-12-12): es una misma categoría, y así los casos resaltan.
+     El rol manda; la duración va entre paréntesis y más pequeña. */
+  .experiencia { padding-top: 24px; }
+  .experiencia h2 { margin-bottom: 32px; }
+  .cargos { list-style: none; border-top: var(--forma-filete) solid var(--tinta); }
+  .cargos li { display: grid; grid-template-columns: 1fr auto; gap: 12px 40px; align-items: center; padding: 28px 0;
+               border-bottom: var(--forma-filete) solid var(--tinta); }
+  .cargos h3 { font-size: clamp(28px, 3vw, 40px); }
+  .cargos .dura { font-family: var(--texto); font-weight: 400; text-transform: none; font-size: .55em; letter-spacing: 0; white-space: nowrap; }
+  .cargos p { font-weight: 400; max-width: 40em; margin-top: 8px; }
+  .cargos .boton { justify-self: end; }
+  .sistemas { font-weight: 400; font-size: clamp(22px, 2.2vw, 28px); margin-top: 28px; max-width: 34em; }
+  .sistemas b { font-weight: 600; }
 
   /* ───── Índice de casos ───── */
-  .indice { margin-top: 96px; padding-bottom: 28px; }
+  .indice { margin-top: 120px; padding-bottom: 28px; }
   .respiro { height: 120px; }
   
   .filas { display: grid; gap: var(--forma-separacion); background: var(--papel); }
-  .fila { display: grid; grid-template-columns: 180px 1fr auto; gap: 32px; align-items: center; padding: 28px var(--forma-lado);
+  .fila { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; padding: 28px var(--forma-lado);
           text-decoration: none; color: var(--tinta); transition: padding var(--motion-medio) var(--motion-curva-suave); }
   .fila:hover { padding-left: calc(var(--forma-lado) + 18px); }
   .fila .num { font-family: var(--display); font-size: clamp(80px, 9vw, 140px); line-height: .8; }
@@ -223,17 +233,18 @@
 
   /* ───── Portada: cada caso es una franja de su color con el mockup de tarjetas giradas ───── */
   .bandas { display: grid; gap: var(--forma-separacion); }
-  .banda { display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; height: clamp(380px, 38vw, 480px); overflow: hidden; position: relative;
+  .banda { display: grid; grid-template-columns: minmax(300px, 1fr) 1.6fr; height: clamp(440px, 40vw, 520px); overflow: hidden; position: relative;
            text-decoration: none; color: var(--tinta); }
   .banda.c-kharo { color: var(--papel); }
   .banda .info { position: relative; z-index: 2; padding: 36px 40px; display: flex; flex-direction: column; gap: 10px; }
-  .banda .num { font: 400 clamp(80px, 8vw, 112px)/.8 var(--display); }
-  .banda .marca { font: 400 22px/1 var(--display); text-transform: uppercase; margin-top: 12px; }
-  .banda h3 { font-size: clamp(28px, 2.8vw, 38px); line-height: 1.02; max-width: 9em; }
-  .banda .ir { margin-top: auto; align-self: flex-start; font: 600 14px/1 var(--texto); }
-  .banda .ir::after { content: ''; display: block; height: 2px; width: 0; background: currentColor; margin-top: 6px;
-                      transition: width var(--motion-medio) var(--motion-curva-suave); }
-  .banda:hover .ir::after { width: 100%; }
+  /* El nombre del proyecto es lo más grande; debajo, qué es y qué hice. Sin número (revisión del 2026-12-12). */
+  .banda .marca { font: 400 clamp(48px, 5vw, 76px)/.95 var(--display); text-transform: uppercase; }
+  .banda h3 { font-family: var(--texto); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.3; max-width: 16em; }
+  .banda .rol-b { font-weight: 600; font-size: 17px; max-width: 18em; }
+  .banda .acciones { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+  /* Sobre el azul del caso Kharo, el botón azul no se vería: ahí va en papel con tinta */
+  .banda.c-kharo .boton:not(.linea) { background: var(--papel); color: var(--tinta); }
+  .banda .boton:hover { background: var(--tinta); color: var(--papel); box-shadow: none; }
   .banda .escena { position: relative; overflow: hidden; }
   .bandas .marco { position: absolute; display: block; border: 6px solid var(--papel); box-sizing: border-box; box-shadow: 12px 12px 0 var(--tinta);
                    transition: transform var(--motion-medio) var(--motion-curva-suave); }
@@ -241,27 +252,28 @@
   .bandas .m-tel { width: 25%; right: 5%; top: 7%; transform: rotate(4deg); }
   .bandas .banda:hover .m-esc { transform: rotate(0) translateY(-8px); }
   .bandas .banda:hover .m-tel { transform: rotate(0) translateY(-14px); }
-  @media (prefers-reduced-motion: reduce) { .bandas .marco, .banda .ir::after { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .bandas .marco { transition: none; } }
   @media (max-width: 900px) {
     .banda { grid-template-columns: 1fr; grid-template-rows: auto 300px; height: auto; }
-    .banda .info { padding: 24px; } .banda .num { font-size: 64px; } .banda h3 { font-size: 28px; }
-    .banda .ir { margin-top: 8px; }
+    .banda .info { padding: 24px; } .banda .marca { font-size: 44px; }
+    .banda .acciones { margin-top: 12px; }
     .bandas .marco { border-width: 4px; box-shadow: 8px 8px 0 var(--tinta); }
   }
 
   /* ───── Caso ───── */
   .caso { margin-top: 120px; scroll-margin-top: 70px; }
   .caso-cabeza { padding-top: 56px; padding-bottom: 56px; }
-  .caso-cabeza .num { font-family: var(--display); font-size: clamp(120px, 16vw, 240px); line-height: .78; display: block; margin-bottom: 24px; }
   .caso-cabeza h2, .caso-cabeza h1 { max-width: 13em; }
-  .caso-cabeza h1 { font-size: clamp(44px, 7vw, 96px); }
+  .caso-cabeza h1 { font-size: clamp(32px, 4vw, 56px); }
   .caso-marca { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
   .caso-marca .logo { height: 72px; width: auto; fill: currentColor; flex: none; }
   .caso-marca .logo-hueco { height: 72px; aspect-ratio: 1; display: grid; place-items: center; text-align: center;
                             border: var(--forma-filete) dashed currentColor; font: 600 11px/1.2 var(--texto); padding: 6px; flex: none; }
-  .caso-marca b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(32px, 3.4vw, 48px); line-height: 1; }
+  .caso-marca b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(72px, 11vw, 168px); line-height: .9; }
+  .caso-cabeza .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .caso-cabeza.c-kharo .boton:not(.linea) { background: var(--papel); color: var(--tinta); }
   .ficha { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 32px; }
-  .ficha div { font-size: 17px; font-weight: 400; }
+  .ficha div { font-size: 19px; font-weight: 400; }
   .ficha .rotulo { display: block; margin-bottom: 4px; }
 
   /* Página propia de cada caso */
@@ -303,7 +315,7 @@
   /* Decisiones con su porqué */
   .decisiones { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--forma-separacion); background: var(--papel); }
   .decisiones div { padding: 24px; }
-  .decisiones .fecha { font-weight: 600; font-size: 14px; display: block; margin-bottom: 10px; }
+  .decisiones .fecha { font-weight: 600; font-size: 16px; display: block; margin-bottom: 10px; }
   .decisiones b { display: block; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 24px; line-height: 1.1; margin-bottom: 10px; }
 
   /* El reparto con la IA */
@@ -331,7 +343,7 @@
   .tarjetas .t-escritorio { width: 64%; left: 5%; top: 13%; transform: rotate(-2.5deg); }
   .tarjetas .t-movil { width: 30%; right: 6%; top: 6%; transform: rotate(4deg); }
   .hueco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hueco figcaption { position: absolute; inset: auto 0 0 0; padding: 16px 18px; font-size: 15px; font-weight: 400; }
+  .hueco figcaption { position: absolute; inset: auto 0 0 0; padding: 16px 18px; font-size: 17px; font-weight: 400; }
   .hueco figcaption b { font-weight: 700; display: block; }
   .hueco:has(img) figcaption { display: none; }
   .hueco::before { content: ""; position: absolute; inset: 18px; box-shadow: inset 0 0 0 2px var(--tinta); opacity: .18; }
@@ -341,37 +353,45 @@
 
   /* ───── Cómo trabajo ───── */
   .metodo { margin-top: 140px; }
-  .pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--forma-separacion); margin-top: 40px; background: var(--papel); }
-  .pasos div { padding: 24px 24px 28px; color: var(--tinta); }
+  /* Cabeza del método: el título y la foto en círculo (revisión del 2026-12-12) */
+  .metodo-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+  .yo-circulo { width: clamp(120px, 14vw, 180px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; flex: none; }
+  .metodo .intro { font-weight: 400; font-size: clamp(22px, 2.2vw, 28px); max-width: 34em; margin-top: 24px; }
+  .pasos { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--forma-separacion); margin-top: 40px; background: var(--papel); }
+  .pasos div { padding: 24px 22px 28px; color: var(--tinta); }
+  .pasos h3 { font-size: 30px; margin-bottom: 12px; }
+  .pasos p { font-weight: 400; font-size: 19px; }
+  .pasos div:nth-child(5) { background: var(--plano-amarillo); }
   .pasos div:nth-child(1) { background: var(--plano-celeste); }
   .pasos div:nth-child(2) { background: var(--plano-lavanda); }
   .pasos div:nth-child(3) { background: var(--plano-rosa-palido); }
   .pasos div:nth-child(4) { background: var(--plano-hierba); }
-  .pasos b { display: block; font-family: var(--display); font-weight: 400; font-size: 64px; line-height: 1; margin-bottom: 12px; }
+  .pasos b { display: block; font-weight: 600; font-size: 15px; letter-spacing: .2em; margin-bottom: 10px; }
 
   /* ───── Habilidades ───── */
   /* Habilidades: el título arriba y los cuatro grupos a lo ancho, debajo. Cada habilidad es una fila con su filete. */
   .habilidades { margin-top: 140px; }
   .habilidades h2 { margin-bottom: 48px; }
   .grupos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; }
-  .grupos h3 { font-size: 22px; padding: 12px 14px; margin-bottom: 10px; color: var(--tinta); }
+  .grupos h3 { font-size: 24px; padding: 12px 14px; margin-bottom: 10px; color: var(--tinta); }
   .grupos > div:nth-child(1) h3 { background: var(--plano-cian); }
   .grupos > div:nth-child(2) h3 { background: var(--plano-amarillo); }
   .grupos > div:nth-child(3) h3 { background: var(--plano-rosa); }
   .grupos > div:nth-child(4) h3 { background: var(--plano-verde); }
-  @media (max-width: 1100px) { .grupos { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 1100px) { .grupos { grid-template-columns: repeat(2, 1fr); } .pasos { grid-template-columns: repeat(3, 1fr); } }
   .grupos ul { margin: 0; padding: 0; }
   .grupos li { list-style: none; font-weight: 400; padding: 11px 2px; border-bottom: 1px solid color-mix(in srgb, var(--tinta) 18%, transparent); }
 
   /* ───── Contacto ───── */
   .contacto { margin-top: 160px; background: var(--tinta); color: var(--papel); padding-top: 96px; padding-bottom: 96px; }
   .contacto h2 { font-size: clamp(56px, 10vw, 150px); }
-  .contacto p { font-size: 21px; font-weight: 400; max-width: 30em; margin-top: 28px; }
+  .contacto p { font-size: 22px; font-weight: 400; max-width: 30em; margin-top: 28px; }
   .contacto .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-  .contacto .boton { background: var(--papel); color: var(--tinta); }
+  .contacto .boton:hover { background: var(--papel); color: var(--tinta); }
   .contacto .boton.linea { background: transparent; color: var(--papel); }
+  .contacto .boton.linea:hover { background: var(--papel); color: var(--tinta); }
   .contacto .hueco-texto { background: var(--azul-kharo); }
-  footer { padding-top: 24px; padding-bottom: 32px; font-size: 14px; font-weight: 400; }
+  footer { padding-top: 24px; padding-bottom: 32px; font-size: 16px; font-weight: 400; }
 
   /* ───── Movimiento: cada gesto, un tiempo o menos ───── */
   @media (prefers-reduced-motion: no-preference) {
@@ -389,8 +409,8 @@
     .hero { grid-template-columns: 1fr; padding-top: 24px; }
     .hero-lado { justify-self: start; width: min(100%, 300px); margin-left: 40px; }
     .pegatina { width: 120px; height: 120px; }
-    .cifras { grid-template-columns: 1fr; }
-    .pasos { grid-template-columns: 1fr 1fr; }
+    .pasos { grid-template-columns: 1fr; }
+    .cargos li { grid-template-columns: 1fr; } .cargos .boton { justify-self: start; }
     .fila { grid-template-columns: 1fr; gap: 12px; }
     .fila .flecha { display: none; }
     .capitulo { grid-template-columns: 1fr; }
@@ -448,8 +468,77 @@
     .sangra-b .logo-sangrado { height: 62%; top: -10%; right: -14%; }
     .sangra-d .logo-sangrado { height: 70%; right: -26%; }
     .sangra-e .logo-sangrado { height: 60%; top: -20%; right: -24%; }
-    .caso-cabeza .num { position: relative; }
   }
+
+  /* Idiomas: una línea aparte bajo las habilidades */
+  .idiomas-l { margin-top: 40px; font-weight: 400; }
+  .idiomas-l .rotulo { margin-right: 16px; }
+  .banda > .escena { display: block; }
+
+  /* Trazabilidad del design system: cifras y capas (revisión del 2026-12-12) */
+  .traza { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--forma-separacion); background: var(--papel); }
+  .traza div { background: var(--papel-2); padding: 22px 22px 26px; }
+  .traza b { display: block; font: 400 clamp(44px, 5vw, 72px)/1 var(--display); }
+  .traza span { display: block; font-weight: 400; margin-top: 6px; }
+  .capas { list-style: none; counter-reset: capa; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 24px; }
+  .capitulo .capas li { border-top: 0; border-bottom: 0; border-left: var(--forma-filete) solid var(--tinta); padding: 4px 18px 4px 18px; font-weight: 400; }
+  .capas li b { display: block; font: 400 24px/1.1 var(--display); text-transform: uppercase; margin-bottom: 6px; }
+  .capas li b::after { content: "  →"; }
+  .capas li:last-child b::after { content: ""; }
+  @media (max-width: 900px) { .traza, .capas { grid-template-columns: 1fr 1fr; } .capitulo .capas li { margin-bottom: 16px; } }
+  /* La ficha y el titular no se meten debajo de la marca de agua de Alejandr.ía */
+  .caso-cabeza h1 { text-wrap: balance; }
+  @media (min-width: 901px) { .sangra-b.c-alejandria .ficha { max-width: 60%; } }
+
+/* ═════════ Recorrido de Kharo: secciones desplegables (2026-12-16) ═════════ */
+.capitulo.recorrido { display: block; }
+.recorrido > h2 { margin-bottom: 12px; }
+.recorrido > .texto { margin-bottom: 40px; }
+.recorrido > .recorrido-mas { margin: 40px 0 0; }
+.recorrido-lista { border-top: var(--forma-filete) solid var(--tinta); }
+.rec { border-bottom: 1px solid color-mix(in srgb, var(--tinta) 22%, transparent); }
+.rec > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 84px 1fr 200px 44px; gap: 24px; align-items: center; padding: 22px 0; }
+.rec > summary::-webkit-details-marker { display: none; }
+.rec > summary:focus-visible { outline: 3px solid var(--azul-kharo); outline-offset: 4px; }
+.rec-cab { display: flex; flex-direction: column; gap: 6px; }
+.rec-num { font: 400 64px/.8 var(--display); }
+.rec-grupo { font: 600 13px/1 var(--texto); letter-spacing: .2em; text-transform: uppercase; }
+.rec-titulo { font: 400 32px/1 var(--display); text-transform: uppercase; }
+.rec-avance { font-size: 16px; max-width: 44em; }
+.rec-mini { width: 200px; aspect-ratio: 16/10; object-fit: cover; object-position: left top; display: block; border: 3px solid var(--papel); box-shadow: 6px 6px 0 var(--tinta);
+            transition: transform var(--motion-medio) var(--motion-curva-suave); }
+.rec > summary:hover .rec-mini { transform: rotate(-2deg) translateY(-4px); }
+.rec-abre { width: 44px; height: 44px; border: var(--forma-filete) solid var(--tinta); position: relative; }
+.rec-abre::before, .rec-abre::after { content: ''; position: absolute; left: 50%; top: 50%; width: 16px; height: 2px; background: var(--tinta); transform: translate(-50%,-50%);
+            transition: transform var(--motion-medio) var(--motion-curva-suave); }
+.rec-abre::after { transform: translate(-50%,-50%) rotate(90deg); }
+.rec[open] .rec-abre { background: var(--tinta); }
+.rec[open] .rec-abre::before, .rec[open] .rec-abre::after { background: var(--papel); }
+.rec[open] .rec-abre::after { transform: translate(-50%,-50%) rotate(0); }
+.rec[open] .rec-mini { visibility: hidden; }
+.rec-cuerpo { display: grid; grid-template-columns: 3fr 2fr; gap: 40px; align-items: start; padding: 8px 0 48px 108px; }
+.rec-foto { margin: 0; position: sticky; top: 100px; }
+.rec-foto img { display: block; width: 100%; border: 6px solid var(--papel); box-shadow: 12px 12px 0 var(--tinta); }
+.rec-texto p { margin: 0 0 12px; font-size: 17px; }
+.rec-rotulo { font: 600 12px/1.4 var(--texto); letter-spacing: .2em; text-transform: uppercase; margin: 0 0 8px; }
+.rec-rotulo + p { margin-top: 0; }
+.rec-texto p + .rec-rotulo { margin-top: 26px; padding-top: 18px; border-top: var(--forma-filete) solid var(--tinta); }
+.lienzo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-bottom: 48px; }
+.lienzo figure { margin: 0; }
+.lienzo img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: left top; border: 4px solid var(--papel); box-shadow: 8px 8px 0 var(--tinta); }
+.lienzo .lz-grande { grid-column: 1 / -1; }
+.lienzo .lz-grande img { border-width: 6px; box-shadow: 12px 12px 0 var(--tinta); }
+.lienzo figcaption { font-size: 14px; margin-top: 14px; }
+@media (prefers-reduced-motion: reduce) { .rec-mini, .rec-abre::before, .rec-abre::after { transition: none; } }
+@media (max-width: 900px) {
+  .rec > summary { grid-template-columns: 52px 1fr 44px; gap: 14px; }
+  .rec-mini { grid-column: 2; grid-row: 2; width: 100%; box-shadow: 4px 4px 0 var(--tinta); }
+  .rec-num { font-size: 44px; } .rec-titulo { font-size: 24px; } .rec-avance { font-size: 14px; }
+  .rec-cuerpo { grid-template-columns: 1fr; gap: 20px; padding-left: 0; }
+  .rec-foto { position: static; }
+  .rec-foto img { border-width: 4px; box-shadow: 8px 8px 0 var(--tinta); }
+  .lienzo { grid-template-columns: 1fr 1fr; gap: 18px; }
+}
 
 </style>
 </head>
@@ -474,20 +563,20 @@
   <header class="caso-cabeza c-kharo lado sangra-b">
     <svg class="logo-sangrado" viewBox="0 0 106.41 148.52" aria-hidden="true"><path d="M81.18,132.31c3.74-.59,7.36-1.59,10.82-2.93-.14.59-.29,1.19-.45,1.78l-.02.04c-4.26,12.62-18.52,19.95-32.33,16.42-.17-.04-.34-.09-.51-.13l-39.15-9.98c-.99-.24-1.94-.55-2.86-.89-6.56-2.45-11.59-7.14-14.33-12.84,11.73-6.14,28.79-10.36,46.59,1.29,11.02,7.2,22.08,8.82,32.24,7.23Z"/><path d="M93.37,110.4c.15,2.59.15,5.2-.02,7.82-10.93,5.91-24.94,8.58-39.51-1.65-20.28-14.24-39.86-9.81-53.69-2.62-.32-2.91-.15-5.9.54-8.88v-.05c.52-1.76,1.12-3.46,1.79-5.14v-.02c1.19-3.03,2.59-5.93,4.17-8.67,10.75-3.79,24.05-4.28,37.8,5.37,11.02,7.74,22.08,9.47,32.24,7.76,5.45-.91,10.64-2.8,15.44-5.28l1.42,11.35h-.18Z"/><path d="M98.65,66.7c-1.76,2.65-3.14,4.67-3.14,4.67l-2.96,4.79c-.35.49-.66,1-.94,1.54-.45.82-.8,1.71-1.05,2.65-.23.83-.37,1.66-.43,2.51-.12,1.72.09,3.42.62,4.99l.29,2.34c-11.21,6.76-26.13,10.53-41.68-.38-12.59-8.84-24.91-10.49-35.75-8.73l9.21-11.69c1.28-1.08,2.36-2.43,3.14-3.97l.02-.03c.38-.77.71-1.59.95-2.46.34-1.28.49-2.56.46-3.8-.03-.92-.15-1.82-.37-2.69,4.28-.02,8.76.68,13.36,2.37-1.28,3.19-1.71,6.74-1.11,10.38,1.77,10.58,11.78,17.72,22.37,15.95,7.13-1.19,12.7-6.13,15.04-12.46,2.14-.03,4.26-.25,6.34-.59,5.51-.92,10.76-2.85,15.61-5.37Z"/><path d="M106.21,51.55c-7.04,5.99-17.03,12.27-28.39,12.81-.05-.54-.11-1.08-.2-1.62-1.77-10.58-11.79-17.74-22.37-15.97-3.9.65-7.33,2.42-10.02,4.93-6.64-2.74-13.09-3.71-19.18-3.51-.23-5.56.28-11.22,1.56-16.87.06-.32.14-.63.22-.95l.02-.03c1.91-6.9,9.15-10.93,16.18-9.01,1.29.35,2.48.88,3.54,1.54l2.2,1.72,6.17,4.8c.4.55.95,1,1.63,1.26.12.06.26.11.4.14,1.57.43,3.2-.22,4.06-1.51.22-.32.25-.79.35-1.17.11-.4.29-.71.28-1.11l6.91-25.3c.34-1.23,1.63-1.97,2.86-1.63l10.38,2.85c1.23.34,1.97,1.62,1.63,2.86l-10.27,37.51c-1.14,4.14,1.31,8.42,5.45,9.55,1.26.35,2.56.37,3.76.09,4.94.08,10.82-9.61,11.53-10.79.02-.02.02-.05.03-.06.03-.05.05-.06.05-.06,1.31-2.39,4.13-3.65,6.85-2.89,1.92.52,3.36,1.91,4.02,3.63v.02s.02.02.02.03c.02.03.02.06.03.12.03.14.06.37.11.66.03.2.08.42.11.68,0,.06.02.14.03.22.02.14.03.28.05.43.02.18.05.37.06.55.17,1.65.26,3.85-.05,6.08Z"/></svg>
     <div class="ancho">
-      <span class="num">01</span>
       <div class="caso-marca"><b>Kharo Studio</b></div>
-      <h1 class="grande">Diagramas que comunicam</h1>
+      <h1 class="grande">Um app para estudar guitarra, construído com IA</h1>
       <div class="ficha">
-        <div><span class="rotulo">Função</span>O produto inteiro</div>
+        <div><span class="rotulo">Função</span>Criador do app e do seu design system</div>
         <div><span class="rotulo">Equipe</span>Sozinho, com IA</div>
-        <div><span class="rotulo">Ano</span>2026 · 6 meses</div>
+        <div><span class="rotulo">Ano</span>2026 · desde fevereiro</div>
         <div><span class="rotulo">Status</span>Beta fechado, grátis</div>
       </div>
+      <div class="acciones"><a class="boton" href="https://kharomusicchordsgenerator.vercel.app" target="_blank" rel="noopener">conheça o aplicativo</a></div>
     </div>
   </header>
 
   <div class="lado ancho">
-    <p class="entrada">Kharo é um app grátis para estudar guitarra sem professor. Mostra no braço escalas, arpejos e acordes com o nome de cada nota, e toca cada um. Funciona no computador e no celular, e está em beta fechado.</p>
+    <p class="entrada">Kharo é um app grátis para entender teoria musical na guitarra. Mostra no braço escalas, arpejos e acordes com o nome de cada nota, e toca cada um. É para quem quer ir além de decorar formas: quem estuda sozinho, o professor que monta material para a aula e quem explica acordes nos seus vídeos.</p>
 
     <div class="corta aparece">
       <div><span class="rotulo">Resultado</span>
@@ -513,6 +602,11 @@
       <p>Também queria ver até onde chegam hoje as ferramentas de IA nas mãos de alguém que desenha, mas não escreve a maior parte do código.</p>
     </div></section>
 
+    <section class="capitulo"><h3>Se não dá vontade de usar, está errado</h3><div class="texto">
+      <p>Eu faço parte do público do app, então fui o primeiro usuário e fiz os primeiros testes de usabilidade comigo mesmo. Criei uma regra para decidir que caminho seguir: se usar o app não me empolga, algo está errado.</p>
+      <p>Com essa regra tirei funções inteiras. A maior foi a de montar seus próprios exercícios: funcionava, mas ninguém, nem eu, tinha vontade de usar.</p>
+    </div></section>
+
     <section class="capitulo"><h3>Cinco versões de cada coisa</h3><div class="texto">
       <p>Para cada função peço à IA cinco versões diferentes, e peço que ela arrisque. Uso uma por uma e fico com a que se entende e ainda fica bonita. Quase nunca é a primeira.</p>
       <p>Às vezes uma versão vai por um caminho que não leva a lugar nenhum. Quando isso acontece, volto a uma anterior e sigo dali.</p>
@@ -524,7 +618,7 @@
 
     <section class="capitulo"><h3>Do protótipo do Gemini até hoje</h3><div class="texto">
       <p>O diagrama é o que mais refiz. Montei o primeiro com o Gemini e era muito básico; dava para ver que uma IA tinha feito. Fui lapidando versão após versão até deixar de parecer.</p>
-      <p>A outra coisa que mais mudou foi a Banda, as faixas de acompanhamento para tocar junto.</p>
+      <p>A outra coisa que mais mudou foi a Banda, as faixas de acompanhamento para tocar junto. As duas estão no percurso abaixo.</p>
     </div></section>
     <div class="fotos">
       <figure class="hueco media"><img src="fotos/kharo-antes.jpg" alt="O primeiro protótipo do diagrama, feito com o Gemini" onerror="this.remove()">
@@ -533,15 +627,168 @@
         <figcaption><b>FOTO · kharo-hoy.jpg · 16:10</b>O Taller hoje</figcaption></figure>
     </div>
 
-    <section class="capitulo"><h3>Três decisões</h3><div class="ancho-total">
-      <div class="decisiones">
-        <div class="c-kharo"><span class="fecha">nos exercícios</span><b>Exercícios com objetivo</b>
-          No começo dava para montar seus próprios exercícios. Tirei isso, porque não havia como saber se um exercício era bom ou ruim. Agora há grupos prontos por objetivo, como arpejos ou drops, para você saber o que praticar sem um professor do lado.</div>
-        <div class="c-kharo"><span class="fecha">no braço</span><b>Em pé ou deitado</b>
-          Cada material grátis desenha o braço do seu jeito, uns na vertical e outros na horizontal. O app deixa você escolher, e assim o que você vê na tela se parece com o que tem no PDF.</div>
-        <div class="c-kharo"><span class="fecha">nos controles</span><b>Pedais em vez de menus</b>
-          As primeiras versões eram cansativas, com listas longas de ajustes. Transformei tudo em pedais de guitarra. Cada pedal junta suas funções numa cor, e quem toca já sabe usar uma pedaleira.</div>
-      </div></div></section>
+    <section class="capitulo recorrido" id="recorrido"><h2 class="grande">O app, seção por seção</h2>
+      <div class="texto"><p>Cada seção nasceu de algo que não funcionava. Abra a que te interessar para ver o que era e como resolvi.</p></div>
+      <div class="recorrido-lista">
+      <details class="rec" open>
+        <summary>
+          <span class="rec-num">01</span>
+          <span class="rec-cab"><span class="rec-grupo">Oficina</span><b class="rec-titulo">Acordes e a pedaleira</b>
+            <span class="rec-avance">Ajustes espalhados em submenus, cliques demais e um braço que só era desenhado em pé.</span></span>
+          <img class="rec-mini" src="fotos/prime/01-acordes.jpg" alt="" loading="lazy">
+          <span class="rec-abre" aria-hidden="true"></span>
+        </summary>
+        <div class="rec-cuerpo">
+          <figure class="rec-foto"><img src="fotos/prime/01-acordes.jpg" alt="Acordes e a pedaleira no Kharo Studio" loading="lazy"></figure>
+          <div class="rec-texto">
+            <h4 class="rec-rotulo">O problema</h4><p>O primeiro protótipo, feito com o Gemini, tinha um leque de ajustes espalhados em vários painéis e submenus. Para desenhar um acorde na casa 15 era preciso subir dois contadores na base do clique: onde o diagrama começa e até onde vai. O som era um sintetizador solto.</p><p>Além disso o diagrama só era desenhado em pé, e metade dos livros e tutoriais o desenha deitado. Quem chega com esse modelo na cabeça se perde.</p>
+            <h4 class="rec-rotulo">Como resolvi</h4><p>Juntei os ajustes numa pedaleira. Cada pedal agrupa um tipo de ajuste, e os de estilo (cores, tamanho das notas, espessura das cordas) ficaram num pedal próprio. Passei por três versões até chegar lá, e ficou muito mais divertido de usar.</p><p>Para você se localizar, um braço pequeno mostra onde você está e que parte está sendo desenhada, e com isso os cliques diminuíram. Um botão em destaque gira o diagrama. O som agora vem de uma biblioteca gratuita de instrumentos reais.</p><p>O rótulo de cada nota alterna entre dedo, nota e grau. Quem só quer tocar Wonderwall vê os dedos; quem quer analisar vê as notas; quem estuda o sistema CAGED vê os graus. Assim você não carrega informação que não serve naquele momento.</p><p>O diagrama fica em branco, como uma folha, porque assim você vê o que vai exportar. Pensei nos criadores de conteúdo que hoje fazem os acordes dos seus vídeos com ferramentas feias, em que não dá para mudar cores nem fonte.</p>
+          </div>
+        </div>
+      </details>
+      <details class="rec">
+        <summary>
+          <span class="rec-num">02</span>
+          <span class="rec-cab"><span class="rec-grupo">Oficina</span><b class="rec-titulo">Escalas</b>
+            <span class="rec-avance">Aprender uma escala como pontos sem nome é decorar, não entender.</span></span>
+          <img class="rec-mini" src="fotos/prime/02-escalas.jpg" alt="" loading="lazy">
+          <span class="rec-abre" aria-hidden="true"></span>
+        </summary>
+        <div class="rec-cuerpo">
+          <figure class="rec-foto"><img src="fotos/prime/02-escalas.jpg" alt="Escalas no Kharo Studio" loading="lazy"></figure>
+          <div class="rec-texto">
+            <h4 class="rec-rotulo">O problema</h4><p>Se você aprende o desenho de uma escala sem saber que notas a formam, cada escala nova é começar do zero. O que você sabe não passa de uma para outra, e você acaba reaprendendo tudo.</p>
+            <h4 class="rec-rotulo">Como resolvi</h4><p>Cada nota é pintada com a cor do seu grau, para achar a terça ou a quinta num relance. Ao lado, um círculo mostra as distâncias de tom e semitom e que cada oitava recomeça: com sete notas você já entende a escala inteira. Também deixa ver que entre Dó maior e Sol maior só muda uma nota.</p><p>As escalas menos comuns, como a lídio dominante, ficam numa visão avançada para não sobrecarregar quem está começando. E se você só quer os pontos, também pode.</p>
+          </div>
+        </div>
+      </details>
+      <details class="rec">
+        <summary>
+          <span class="rec-num">03</span>
+          <span class="rec-cab"><span class="rec-grupo">Oficina</span><b class="rec-titulo">Arpejos</b>
+            <span class="rec-avance">Na internet quase todos estão em Dó maior ou Lá menor, e numa só região do braço.</span></span>
+          <img class="rec-mini" src="fotos/prime/03-arpegios.jpg" alt="" loading="lazy">
+          <span class="rec-abre" aria-hidden="true"></span>
+        </summary>
+        <div class="rec-cuerpo">
+          <figure class="rec-foto"><img src="fotos/prime/03-arpegios.jpg" alt="Arpejos no Kharo Studio" loading="lazy"></figure>
+          <div class="rec-texto">
+            <h4 class="rec-rotulo">O problema</h4><p>Os arpejos que existem on-line costumam estar em Dó maior ou Lá menor, e numa só região do braço. Um raro, como Láb sus4, é difícil de achar, e mais ainda entender suas notas. Além disso «Dó maior» pode ser uma escala ou um arpejo, e nem sempre fica claro o que você está praticando.</p>
+            <h4 class="rec-rotulo">Como resolvi</h4><p>Arpejos tem sua própria seção, separada de Escalas. Qualquer arpejo, em qualquer tônica e no braço inteiro.</p><p>No círculo, suas notas formam uma figura. Um Solb menor e um Dó menor desenham a mesma: assim se vê que a estrutura de um acorde não muda com a tônica.</p>
+          </div>
+        </div>
+      </details>
+      <details class="rec">
+        <summary>
+          <span class="rec-num">04</span>
+          <span class="rec-cab"><span class="rec-grupo">Oficina</span><b class="rec-titulo">Drops</b>
+            <span class="rec-avance">Nunca descobri como dividir um acorde entre várias guitarras porque não sabia que se chamava drop.</span></span>
+          <img class="rec-mini" src="fotos/prime/04-drops.jpg" alt="" loading="lazy">
+          <span class="rec-abre" aria-hidden="true"></span>
+        </summary>
+        <div class="rec-cuerpo">
+          <figure class="rec-foto"><img src="fotos/prime/04-drops.jpg" alt="Drops no Kharo Studio" loading="lazy"></figure>
+          <div class="rec-texto">
+            <h4 class="rec-rotulo">O problema</h4><p>Um drop é um jeito de distribuir as notas de qualquer acorde em qualquer região do braço. Com isso dá para escrever para várias guitarras e baixo, algo que sempre quis fazer e nunca descobri como, porque não conhecia a palavra.</p>
+            <h4 class="rec-rotulo">Como resolvi</h4><p>O acorde aparece no braço deitado, que se lê melhor para ver as formas uma após a outra, e embaixo cada forma solta.</p><p>É a seção que menos me convence. Mostrar tantas variantes da mesma coisa ao mesmo tempo ainda confunde, e falta trabalho.</p>
+          </div>
+        </div>
+      </details>
+      <details class="rec">
+        <summary>
+          <span class="rec-num">05</span>
+          <span class="rec-cab"><span class="rec-grupo">Praticar</span><b class="rec-titulo">Exercícios</b>
+            <span class="rec-avance">Montar seus próprios exercícios era trabalhoso e nada impedia fazer um inútil.</span></span>
+          <img class="rec-mini" src="fotos/prime/06-ejercicios.jpg" alt="" loading="lazy">
+          <span class="rec-abre" aria-hidden="true"></span>
+        </summary>
+        <div class="rec-cuerpo">
+          <figure class="rec-foto"><img src="fotos/prime/06-ejercicios.jpg" alt="Exercícios no Kharo Studio" loading="lazy"></figure>
+          <div class="rec-texto">
+            <h4 class="rec-rotulo">O problema</h4><p>A ideia inicial era que cada um montasse seus exercícios com as ferramentas do app. Não funcionava: era trabalhoso, não dava vontade de usar e nada impedia fazer um exercício inútil, fosse um professor ou um aluno. Além disso ficavam parados, sem som.</p>
+            <h4 class="rec-rotulo">Como resolvi</h4><p>Inverti a lógica: o app traz exercícios prontos para trabalhar áreas concretas, como controle melódico, acompanhamento ou mapa do braço, temas que quase não têm bom material grátis. Agora os exercícios guiam o aprendizado, e cada um toca com a Banda, então você pratica na hora.</p><p>«Comece por aqui» sugere quatro, um de cada tipo, para você não ter que escolher entre 52. Quem escreveu foi um sistema de agentes de IA que criava cada exercício e o validava com uma rubrica de objetivos. Faltam exercícios fáceis, e quando o app sair quero saber quais não funcionam.</p>
+          </div>
+        </div>
+      </details>
+      <details class="rec">
+        <summary>
+          <span class="rec-num">06</span>
+          <span class="rec-cab"><span class="rec-grupo">Praticar</span><b class="rec-titulo">Banda</b>
+            <span class="rec-avance">Começou como um editor de músicas e virou um projeto à parte.</span></span>
+          <img class="rec-mini" src="fotos/prime/08-banda.jpg" alt="" loading="lazy">
+          <span class="rec-abre" aria-hidden="true"></span>
+        </summary>
+        <div class="rec-cuerpo">
+          <figure class="rec-foto"><img src="fotos/prime/08-banda.jpg" alt="Banda no Kharo Studio" loading="lazy"></figure>
+          <div class="rec-texto">
+            <h4 class="rec-rotulo">O problema</h4><p>A Banda não estava nos planos. Começou como Canción (Música): você pegava os acordes da Oficina e colocava ritmo, bateria e o resto. Era um app dentro do app, e para algo tão simples quanto um II-V-I era demais.</p>
+            <h4 class="rec-rotulo">Como resolvi</h4><p>Agora traz progressões prontas. Você escolhe o estilo e o andamento e em segundos tem algo para tocar por cima, por exemplo para praticar controle melódico.</p><p>Toca com bateria, baixo e piano. Com um metrônomo você só tem ritmo; com uma banda tem também a harmonia.</p>
+          </div>
+        </div>
+      </details>
+      <details class="rec">
+        <summary>
+          <span class="rec-num">07</span>
+          <span class="rec-cab"><span class="rec-grupo">Praticar</span><b class="rec-titulo">Drone</b>
+            <span class="rec-avance">A primeira versão escondia os acordes longos num submenu e não seguia o sistema.</span></span>
+          <img class="rec-mini" src="fotos/prime/09-drone.jpg" alt="" loading="lazy">
+          <span class="rec-abre" aria-hidden="true"></span>
+        </summary>
+        <div class="rec-cuerpo">
+          <figure class="rec-foto"><img src="fotos/prime/09-drone.jpg" alt="Drone no Kharo Studio" loading="lazy"></figure>
+          <div class="rec-texto">
+            <h4 class="rec-rotulo">O problema</h4><p>Um drone é uma nota ou um acorde que soa sem parar. Serve para afinar os bends, para praticar arpejos com resposta imediata (se soa mal, você tocou mal) e para ouvir que função cada grau cumpre diante da tônica.</p><p>A primeira versão era desconfortável. Acordes como um maj7 ficavam escondidos num submenu, não usava a pedaleira e não seguia o sistema de design.</p>
+            <h4 class="rec-rotulo">Como resolvi</h4><p>A nota é escolhida numa roda, a mesma figura dos círculos de Escalas e Arpejos, e o acorde e o som ficam em pedais. É uma das telas de que mais me orgulho.</p>
+          </div>
+        </div>
+      </details>
+      <details class="rec">
+        <summary>
+          <span class="rec-num">08</span>
+          <span class="rec-cab"><span class="rec-grupo">Ouvido</span><b class="rec-titulo">Ouvido</b>
+            <span class="rec-avance">Reconhecer o caráter de cada grau já não é coisa da guitarra, é da música.</span></span>
+          <img class="rec-mini" src="fotos/prime/12-oido.jpg" alt="" loading="lazy">
+          <span class="rec-abre" aria-hidden="true"></span>
+        </summary>
+        <div class="rec-cuerpo">
+          <figure class="rec-foto"><img src="fotos/prime/12-oido.jpg" alt="Ouvido no Kharo Studio" loading="lazy"></figure>
+          <div class="rec-texto">
+            <h4 class="rec-rotulo">O problema</h4><p>Saber onde está a terça no braço não é o mesmo que reconhecê-la quando você ouve. E isso já não é da guitarra: é da música em geral.</p>
+            <h4 class="rec-rotulo">Como resolvi</h4><p>Por isso o Ouvido é uma porta à parte, ao lado da Oficina. Você escuta uma frase e a reconstrói com os graus, por níveis. Os graus têm o mesmo número e cor da Oficina, para que cada um tenha seu caráter.</p><p>Quem testou me disse que é divertido.</p>
+          </div>
+        </div>
+      </details>
+      </div>
+      <div class="texto recorrido-mas"><p>Há duas peças menores. Libre (Livre) é um braço vazio para marcar o que quiser: um riff, um cromatismo, as notas de um solo. E um metrônomo com opções que em outros apps são pagas, para não sair do Kharo para procurar um.</p></div>
+    </section>
+
+    <section class="capitulo"><h3>Um sistema de design dentro de um HTML</h3><div class="texto">
+      <p>Fiz o Kharo com vibe coding: eu decidia o que se fazia e a IA escrevia o código. Nunca pensei que fosse crescer tanto, e a falta de unidade me acompanhou o processo todo. Até os wireframes saíam com opções que não tinham nada a ver entre si.</p>
+      <p>Pensei em levar para o Figma, mas virou um telefone sem fio. A unidade que existia estava em código, feita com o Claude; passar para o Figma e depois voltar ao código confundia a IA, e cada vez saía algo diferente. Se já estava em código, deixei lá.</p>
+      <p>Montei o sistema num arquivo HTML: uma tela parecida com o Figma que desenha cada componente com o CSS real do app. Ao lado, um auditor mede no navegador que regra cada peça quebra. Ele me mostrou que cada tela tinha seus próprios botões, cinzas e cantos: hoje marca 142 componentes que não são quadrados e 32 com sombra suave.</p>
+      <p>Não está terminado. Falta migrar o app inteiro para o sistema sem levar meses e fechar incoerências que ainda não sei como resolver. Vai ser preciso redesenhar várias coisas.</p>
+    </div>
+      <div class="ancho-total">
+        <div class="lienzo">
+          <figure class="lz-grande"><img src="fotos/sistema/07-auditoria.jpg" alt="A auditoria do sistema: cada regra e quantos componentes a quebram" loading="lazy">
+            <figcaption>A auditoria: cada regra, medida no navegador sobre os componentes do app</figcaption></figure>
+          <figure><img src="fotos/sistema/00-principios.jpg" alt="Os princípios do sistema" loading="lazy"><figcaption>Os princípios</figcaption></figure>
+          <figure><img src="fotos/sistema/01-tokens.jpg" alt="Os tokens de cor" loading="lazy"><figcaption>Os tokens</figcaption></figure>
+          <figure><img src="fotos/sistema/03-atomos.jpg" alt="Um átomo: como está hoje no app e como fica" loading="lazy"><figcaption>Átomos: hoje e como ficam</figcaption></figure>
+          <figure><img src="fotos/sistema/09-pedales.jpg" alt="Três direções para os pedais" loading="lazy"><figcaption>Os pedais, em três direções</figcaption></figure>
+        </div>
+        <div class="traza">
+          <div><b>161</b><span>tokens num único arquivo</span></div>
+          <div><b>82</b><span>cores, cada uma com seu uso</span></div>
+          <div><b>23</b><span>estilos de texto com Fjalla One e Josefin Sans</span></div>
+          <div><b>78</b><span>componentes na tela: 23 átomos, 34 moléculas e 21 organismos</span></div>
+        </div>
+        <ol class="capas">
+          <li><b>Tokens</b>cor, texto, forma, movimento</li>
+          <li><b>Controles</b>botão, knob, ficha de grau</li>
+          <li><b>Peças</b>pedais, diagrama do braço, piano</li>
+          <li><b>Telas</b>Oficina, Banda, Ouvido, Exercícios</li>
+        </ol></div></section>
 
     <section class="capitulo"><h3>O que a IA não vê</h3><div class="texto">
       <p class="dicho">A IA não entende quando algo não se entende.</p>
@@ -558,15 +805,14 @@
       </div></div></section>
 
     <section class="capitulo"><h3>O que vem agora</h3><div class="texto">
-      <p>O app está em beta fechado e ainda não testei com alunos nem com professores. Esse é o próximo passo: ver onde as pessoas se perdem quando usam sem mim do lado.</p>
-      <p>Também aprendi tarde que um projeto deste tamanho precisa do seu sistema de design desde o início. Montei quando já havia muitas telas, e a próxima etapa é terminá-lo.</p>
+      <p>O app está em beta fechado. Até agora testei comigo e com algumas pessoas que usaram o Ouvido. O próximo passo é testar com alunos e professores, e ver onde se perdem quando usam sem mim do lado.</p>
+      <p>Também aprendi tarde que um projeto deste tamanho precisa do seu sistema de design desde o início. Montei quando já havia muitas telas, e a próxima etapa é terminá-lo. Ainda há seções por resolver: Drops ainda confunde, e a versão para celular precisa de um trabalho próprio.</p>
     </div></section>
 
     <div class="siguiente">
       <span class="rotulo">Próximo caso</span>
       <div class="filas"><a class="fila c-alejandria" href="alejandria-pt.html">
-        <span class="num">02</span>
-        <div><h3>Design system com alma editorial</h3><p>Alejandr.ía · em equipe de três, para uma startup colombiana de IA</p></div>
+        <div><h3>Alejandr.ía</h3><p>O design system de uma startup de ferramentas com IA, feito em equipe de três</p></div>
         <span class="flecha">→</span></a></div>
     </div>
   </div>
@@ -577,12 +823,12 @@
 <!-- ═════════ CONTACTO ═════════ -->
 <section class="contacto lado escena" id="contacto">
   <div class="ancho">
-    <h2 class="grande">Fale comigo</h2>
-    <p>Estou em Bogotá, Colômbia (UTC−5). Trabalho remoto ou presencial.</p>
+    <h2 class="grande">Vamos conversar</h2>
+    <p>Estou em Bogotá, Colômbia (UTC−5). Trabalho remoto ou presencial. Meu e-mail é carlosmorenocaro17@gmail.com.</p>
     <div class="acciones">
-      <a class="boton" href="mailto:carlosmorenocaro17@gmail.com">carlosmorenocaro17@gmail.com</a>
+      <a class="boton" href="mailto:carlosmorenocaro17@gmail.com">me escreva <span class="flecha-b">→</span></a>
       <a class="boton linea" href="https://www.linkedin.com/in/carlos-moreno-86682036b/" target="_blank" rel="noopener">linkedin</a>
-      <a class="boton linea" href="cv-pt.html">ver currículo</a>
+      <a class="boton linea" href="cv-pt.html">veja meu currículo</a>
     </div>
   </div>
 </section>
