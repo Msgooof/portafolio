@@ -129,8 +129,8 @@
 
   /* Botones: cuadrados, Josefin 600, minúscula. El principal va en azul Kharo para que invite a hacer clic
      (revisión del 2026-12-12); el secundario, en línea. A 16 px y no a 14: la revisión pidió letra más grande. */
-  .boton { display: inline-flex; align-items: center; gap: 10px; min-height: calc(var(--forma-boton-alto) + 8px); padding: 0 26px;
-           font: 600 16px/1 var(--texto); text-decoration: none; background: var(--azul-kharo); color: var(--papel);
+  .boton { display: inline-flex; align-items: center; gap: 10px; min-height: calc(var(--forma-boton-alto) + 8px); padding: 0 30px;
+           font: 600 20px/1 var(--texto); text-decoration: none; background: var(--azul-kharo); color: var(--papel);
            border: 0; cursor: pointer; transition: transform var(--motion-pulsar) var(--motion-curva-suave); }
   .boton:active { transform: translateY(1px); }
   .boton:hover { background: var(--tinta); color: var(--papel); }
@@ -149,7 +149,7 @@
   .cabecera .enlaces { display: flex; gap: 4px; }
   /* Selector de idioma: tres cuadros pegados; el actual, en tinta */
   .idiomas { display: flex; margin-left: 10px; }
-  .idiomas a { padding: 15px 10px; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+  .idiomas a { padding: 15px 10px; text-transform: uppercase; letter-spacing: .08em; font-size: 15px; }
   .idiomas a[aria-current] { background: var(--tinta); color: var(--papel); }
 
   /* ───── Hero ───── */
@@ -552,6 +552,14 @@
   .ad-flecha { transform: rotate(90deg); justify-self: center; padding: 0; }
   .antes-despues img { border-width: 4px; box-shadow: 8px 8px 0 var(--tinta); }
 }
+/* Pares de tamaño distinto (Drone): cada imagen con su proporción */
+.antes-despues.natural { grid-template-columns: 1fr auto 2fr; align-items: start; }
+.antes-despues.natural img { aspect-ratio: auto; object-fit: contain; }
+.antes-despues.natural .ad-flecha { align-self: center; }
+@media (max-width: 900px) { .antes-despues.natural { grid-template-columns: 1fr; } .antes-despues.natural figure:first-child img { max-width: 70%; } }
+/* Botones más grandes (2026-12-16): Carlos los veía chicos a 16 px */
+.boton { min-height: calc(var(--forma-boton-alto) + 16px); }
+@media (max-width: 900px) { .boton { font-size: 18px; padding: 0 24px; } }
 
 </style>
 </head>

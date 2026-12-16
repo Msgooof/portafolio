@@ -85,9 +85,6 @@ TEXTOS = [
     ('A veces una versión se va por un camino que no lleva a ningún lado. Cuando pasa, vuelvo a una anterior y sigo desde ahí.',
      'Sometimes a version heads down a path that goes nowhere. When that happens, I go back to an earlier one and carry on from there.',
      'Às vezes uma versão vai por um caminho que não leva a lugar nenhum. Quando isso acontece, volto a uma anterior e sigo dali.'),
-    ('fotos/kharo-variantes.jpg', 'fotos/kharo-variantes-en.jpg', 'fotos/kharo-variantes-pt.jpg'),
-    ('alt="El Drone de Kharo antes y después"', 'alt="The Kharo Drone, before and after"', 'alt="O Drone do Kharo, antes e depois"'),
-    ('El Drone, antes y después', 'The Drone, before and after', 'O Drone, antes e depois'),
     ('<h3>Del prototipo de Gemini a hoy</h3>', '<h3>From the Gemini prototype to today</h3>', '<h3>Do protótipo do Gemini até hoje</h3>'),
     ('El diagrama es lo que más veces rehíce. El primero lo armé con Gemini y era muy básico; se notaba que lo había hecho una IA. Lo fui puliendo versión tras versión hasta que dejó de parecerlo.',
      "The diagram is what I've redone the most. I built the first one with Gemini and it was very basic; you could tell an AI had made it. I kept polishing it, version after version, until it stopped looking that way.",
@@ -559,4 +556,8 @@ TEXTOS = [
 
     ('<span class="ad-rotulo">Antes</span>', '<span class="ad-rotulo">Before</span>', '<span class="ad-rotulo">Antes</span>'),
     ('<span class="ad-rotulo">Después</span>', '<span class="ad-rotulo">After</span>', '<span class="ad-rotulo">Depois</span>'),
+    ('alt="La primera versión del Drone, con los acordes en botones y un submenú"', 'alt="The first version of the Drone, with chords on buttons and a submenu"', 'alt="A primeira versão do Drone, com os acordes em botões e um submenu"'),
+    ('<figcaption>El primer Drone</figcaption>', '<figcaption>The first Drone</figcaption>', '<figcaption>O primeiro Drone</figcaption>'),
+    ('alt="El Drone de hoy, con la rueda de notas y la pedalera"', 'alt="The Drone today, with the note wheel and the pedalboard"', 'alt="O Drone hoje, com a roda de notas e a pedaleira"'),
+    ('<figcaption>El Drone hoy, con su pedalera</figcaption>', '<figcaption>The Drone today, with its pedalboard</figcaption>', '<figcaption>O Drone hoje, com sua pedaleira</figcaption>'),
 ]
